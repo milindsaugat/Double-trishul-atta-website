@@ -1,0 +1,8 @@
+# Local temporary scratch scripts & generated cache
+scratch/
+uploads/cms/.dual_poster_cache.json
+
+# OS / Editor junk
+.DS_Store
+Thumbs.db
+desktop.ini

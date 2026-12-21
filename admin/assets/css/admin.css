@@ -1,0 +1,1460 @@
+/**
+ * Double Trishul Foods — Admin Dashboard Design System
+ * Luxury Warm Cream, Imperial Gold, and Heritage Red Theme
+ */
+
+:root {
+  --admin-bg: #F8F5EE;
+  --admin-card-bg: #FFFFFF;
+  --admin-sidebar-bg: #161311;
+  --admin-sidebar-border: rgba(200, 157, 66, 0.15);
+  --admin-sidebar-text: #BDB7AB;
+  --admin-sidebar-hover: rgba(200, 157, 66, 0.08);
+  
+  --dt-red: #B81D24;
+  --dt-red-dark: #8F1319;
+  --dt-red-light: #FDE8E9;
+  --dt-gold: #C89D42;
+  --dt-gold-dark: #966F1E;
+  --dt-gold-light: #FDF6E2;
+  --dt-gold-border: rgba(200, 157, 66, 0.35);
+
+  --font-display: 'DM Sans', 'Inter', system-ui, sans-serif;
+  --font-body: 'Inter', 'DM Sans', system-ui, sans-serif;
+  --font-num: 'DM Sans', 'Inter', system-ui, sans-serif;
+  --font-hindi: 'Tiro Devanagari Hindi', serif;
+
+  --shadow-sm: 0 2px 8px rgba(22, 19, 17, 0.04);
+  --shadow-md: 0 6px 20px rgba(22, 19, 17, 0.06);
+  --shadow-lg: 0 12px 32px rgba(22, 19, 17, 0.09);
+  
+  --radius-card: 16px;
+  --radius-pill: 50px;
+}
+
+body.dt-admin-body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--admin-bg);
+  color: #2D2721;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* Wrapper Layout */
+.dt-admin-wrapper {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* Sidebar */
+.dt-admin-sidebar {
+  width: 268px;
+  min-width: 268px;
+  background: linear-gradient(180deg, #171310 0%, #110E0C 100%);
+  border-right: 1px solid var(--admin-sidebar-border);
+  display: flex;
+  flex-direction: column;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  z-index: 1000;
+  transition: transform 0.3s ease;
+  overflow: hidden;
+}
+
+.dt-sidebar-brand {
+  padding: 1.15rem 1.2rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  flex-shrink: 0;
+}
+
+.dt-sidebar-logo {
+  height: 38px;
+  width: auto;
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.5));
+}
+
+.dt-sidebar-brand-name {
+  font-family: var(--font-hindi);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #FFFFFF;
+  line-height: 1.1;
+}
+
+.dt-sidebar-brand-sub {
+  font-family: var(--font-display);
+  font-size: 0.68rem;
+  color: var(--dt-gold);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-top: 2px;
+}
+
+.dt-plant-status-pill {
+  margin-top: 0.8rem;
+  background: rgba(34, 197, 94, 0.09);
+  border: 1px solid rgba(34, 197, 94, 0.24);
+  border-radius: var(--radius-pill);
+  padding: 0.34rem 0.72rem;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  color: #4ADE80;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.dt-status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #22C55E;
+  flex-shrink: 0;
+}
+
+.dt-status-dot.pulse {
+  animation: dtStatusPulse 2s infinite;
+}
+
+@keyframes dtStatusPulse {
+  0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7); }
+  70% { box-shadow: 0 0 0 6px rgba(34, 197, 94, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
+}
+
+.dt-sidebar-nav {
+  padding: 0.75rem 0.85rem 0.9rem;
+  flex-grow: 1;
+  overflow-y: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.dt-sidebar-nav::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+.dt-nav-section-title {
+  font-family: var(--font-display);
+  font-size: 0.66rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: rgba(255, 255, 255, 0.36);
+  padding: 0.45rem 0.7rem 0.25rem;
+}
+
+.dt-sidebar-menu {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.dt-sidebar-menu li {
+  margin-bottom: 0.2rem;
+}
+
+.dt-sidebar-link {
+  display: flex;
+  align-items: center;
+  gap: 0.62rem;
+  padding: 0.56rem 0.78rem;
+  border-radius: 10px;
+  color: var(--admin-sidebar-text);
+  text-decoration: none;
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 0.835rem;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.dt-sidebar-link span.dt-nav-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dt-nav-pill {
+  margin-left: auto;
+  padding: 0.16rem 0.46rem;
+  border-radius: 6px;
+  font-family: var(--font-num);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  background: rgba(200, 157, 66, 0.14);
+  border: 1px solid rgba(200, 157, 66, 0.28);
+  color: #E5C16C;
+  flex-shrink: 0;
+}
+
+.dt-sidebar-link.active .dt-nav-pill {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.28);
+  color: #FFFFFF;
+}
+
+.dt-sidebar-link i {
+  font-size: 1.05rem;
+  color: rgba(255, 255, 255, 0.52);
+  transition: color 0.2s ease;
+  flex-shrink: 0;
+}
+
+.dt-sidebar-link:hover {
+  color: #FFFFFF;
+  background: var(--admin-sidebar-hover);
+}
+
+.dt-sidebar-link:hover i {
+  color: var(--dt-gold);
+}
+
+.dt-sidebar-link.active {
+  background: linear-gradient(135deg, var(--dt-red) 0%, var(--dt-red-dark) 100%);
+  color: #FFFFFF;
+  font-weight: 600;
+  box-shadow: 0 4px 14px rgba(184, 29, 36, 0.34);
+}
+
+.dt-sidebar-link.active i {
+  color: #FFFFFF;
+}
+
+.dt-sidebar-footer {
+  padding: 0.85rem 1.1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  background: rgba(0, 0, 0, 0.24);
+  flex-shrink: 0;
+}
+
+.dt-admin-avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: rgba(200, 157, 66, 0.15);
+  border: 1px dashed var(--dt-gold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  color: var(--dt-gold);
+  flex-shrink: 0;
+}
+
+.dt-admin-name {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #FFFFFF;
+}
+
+.dt-admin-role {
+  font-size: 0.725rem;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.dt-logout-btn {
+  color: rgba(255, 255, 255, 0.4);
+  font-size: 1.1rem;
+  text-decoration: none;
+  transition: color 0.2s ease;
+  padding: 0.25rem;
+}
+
+.dt-logout-btn:hover {
+  color: #EF4444;
+}
+
+/* Prominent Sidebar Menu Logout Link */
+.dt-sidebar-logout-link {
+  background: rgba(239, 68, 68, 0.08) !important;
+  border: 1px solid rgba(239, 68, 68, 0.25) !important;
+  color: #FCA5A5 !important;
+  transition: all 0.25s ease !important;
+}
+
+.dt-sidebar-logout-link:hover {
+  background: rgba(239, 68, 68, 0.22) !important;
+  border-color: #EF4444 !important;
+  color: #FFFFFF !important;
+  transform: translateX(4px);
+  box-shadow: 0 4px 12px rgba(239, 68, 68, 0.25);
+}
+
+/* Pinned Footer Full-Width Logout Action Button */
+.dt-sidebar-logout-btn-full {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: 100%;
+  background: linear-gradient(135deg, rgba(184, 29, 36, 0.9), rgba(143, 19, 25, 1));
+  border: 1px solid rgba(239, 68, 68, 0.4);
+  color: #FFFFFF !important;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  padding: 0.48rem 0.75rem;
+  border-radius: 8px;
+  text-decoration: none !important;
+  transition: all 0.25s ease;
+  box-shadow: 0 2px 8px rgba(184, 29, 36, 0.3);
+}
+
+.dt-sidebar-logout-btn-full i {
+  font-size: 0.95rem;
+  color: #FFFFFF;
+}
+
+.dt-sidebar-logout-btn-full:hover {
+  background: linear-gradient(135deg, #DC2626, #B91C1C);
+  border-color: #EF4444;
+  box-shadow: 0 4px 14px rgba(220, 38, 38, 0.45);
+  transform: translateY(-1px);
+  color: #FFFFFF !important;
+}
+
+/* Main Content Area */
+.dt-admin-main {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+/* Top Navbar */
+.dt-admin-topbar {
+  background: #FFFFFF;
+  border-bottom: 1px solid rgba(200, 157, 66, 0.2);
+  padding: 0.85rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 900;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.02);
+}
+
+.dt-admin-search {
+  position: relative;
+  width: 320px;
+}
+
+.dt-admin-search input {
+  width: 100%;
+  padding: 0.45rem 1rem 0.45rem 2.4rem;
+  border-radius: var(--radius-pill);
+  border: 1.5px dashed var(--dt-gold-border);
+  background: var(--admin-bg);
+  font-size: 0.85rem;
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+.dt-admin-search input:focus {
+  border-color: var(--dt-red);
+  background: #FFFFFF;
+  box-shadow: 0 0 0 3px var(--dt-red-light);
+}
+
+.dt-admin-search i {
+  position: absolute;
+  left: 0.85rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #8C827A;
+  font-size: 1rem;
+}
+
+.dt-admin-top-actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.dt-topbar-clock {
+  font-family: var(--font-num);
+  font-size: 0.825rem;
+  font-weight: 600;
+  color: #6B6259;
+  background: var(--admin-bg);
+  padding: 0.35rem 0.85rem;
+  border-radius: var(--radius-pill);
+  border: 1px dashed var(--dt-gold-border);
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.dt-icon-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid rgba(0,0,0,0.08);
+  background: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #4A423B;
+  font-size: 1.1rem;
+  cursor: pointer;
+  position: relative;
+  transition: all 0.2s ease;
+}
+
+.dt-icon-btn:hover {
+  background: var(--dt-gold-light);
+  color: var(--dt-gold-dark);
+  border-color: var(--dt-gold);
+}
+
+.dt-badge-count {
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  background: var(--dt-red);
+  color: #FFFFFF;
+  font-size: 0.65rem;
+  font-weight: 700;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #FFFFFF;
+}
+
+/* Page Content */
+.dt-admin-content {
+  padding: 2rem;
+  flex-grow: 1;
+}
+
+/* Welcome Hero Banner */
+.dt-admin-welcome-banner {
+  background: linear-gradient(135deg, #2A241F 0%, #161311 100%);
+  border-radius: var(--radius-card);
+  padding: 1.85rem 2.25rem;
+  color: #FFFFFF;
+  border: 1.5px dashed var(--dt-gold-border);
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 2rem;
+  box-shadow: var(--shadow-md);
+}
+
+.dt-admin-welcome-banner::after {
+  content: '';
+  position: absolute;
+  right: -40px;
+  bottom: -40px;
+  width: 220px;
+  height: 220px;
+  background: radial-gradient(circle, rgba(200, 157, 66, 0.2) 0%, rgba(0,0,0,0) 70%);
+  pointer-events: none;
+}
+
+.dt-welcome-title {
+  font-family: var(--font-display);
+  font-size: 1.65rem;
+  font-weight: 700;
+  color: #FFFFFF;
+  margin-bottom: 0.35rem;
+}
+
+.dt-welcome-sub {
+  color: #D3CBBE;
+  font-size: 0.9rem;
+  max-width: 650px;
+  margin-bottom: 0;
+}
+
+/* Metric Cards */
+.dt-metric-card {
+  background: #FFFFFF;
+  border-radius: var(--radius-card);
+  padding: 1.5rem;
+  border: 1.5px dashed var(--dt-gold-border);
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.dt-metric-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--dt-red);
+  box-shadow: var(--shadow-md);
+}
+
+.dt-metric-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.dt-metric-icon-box {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: var(--dt-gold-light);
+  border: 1px dashed var(--dt-gold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--dt-gold-dark);
+  font-size: 1.5rem;
+}
+
+.dt-metric-icon-box.is-red {
+  background: var(--dt-red-light);
+  border-color: rgba(184, 29, 36, 0.3);
+  color: var(--dt-red);
+}
+
+.dt-metric-icon-box.is-green {
+  background: rgba(34, 197, 94, 0.1);
+  border-color: rgba(34, 197, 94, 0.3);
+  color: #16A34A;
+}
+
+.dt-metric-icon-box.is-blue {
+  background: rgba(59, 130, 246, 0.1);
+  border-color: rgba(59, 130, 246, 0.3);
+  color: #2563EB;
+}
+
+.dt-metric-trend {
+  font-family: var(--font-num);
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.2rem 0.5rem;
+  border-radius: var(--radius-pill);
+  display: flex;
+  align-items: center;
+  gap: 0.2rem;
+}
+
+.dt-metric-trend.up {
+  background: rgba(34, 197, 94, 0.12);
+  color: #15803D;
+}
+
+.dt-metric-value {
+  font-family: var(--font-num);
+  font-size: 1.85rem;
+  font-weight: 800;
+  color: #1A1715;
+  line-height: 1.1;
+  margin-bottom: 0.25rem;
+}
+
+.dt-metric-title {
+  font-size: 0.85rem;
+  color: #7A7167;
+  font-weight: 600;
+  margin-bottom: 0;
+}
+
+/* Section Containers */
+.dt-admin-card {
+  background: #FFFFFF;
+  border-radius: var(--radius-card);
+  border: 1.5px dashed var(--dt-gold-border);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  margin-bottom: 2rem;
+}
+
+.dt-admin-card-header {
+  padding: 1.25rem 1.5rem;
+  border-bottom: 1.5px dashed var(--dt-gold-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #FCFAF6;
+}
+
+.dt-admin-card-title {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #1A1715;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.dt-admin-card-body {
+  padding: 1.5rem;
+}
+
+/* Custom Data Table */
+.dt-table-responsive {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.dt-admin-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 0.875rem;
+}
+
+.dt-admin-table th {
+  background: #F5EFE3;
+  color: #524A40;
+  font-weight: 700;
+  font-size: 0.775rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0.85rem 1rem;
+  border-bottom: 1.5px dashed var(--dt-gold-border);
+}
+
+.dt-admin-table td {
+  padding: 1rem;
+  border-bottom: 1px solid rgba(200, 157, 66, 0.15);
+  vertical-align: middle;
+  color: #2D2721;
+}
+
+.dt-admin-table tr:hover td {
+  background: #FAF7F0;
+}
+
+.dt-client-cell {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.dt-client-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--dt-red-light);
+  color: var(--dt-red);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.85rem;
+  flex-shrink: 0;
+}
+
+.dt-client-name {
+  font-weight: 700;
+  color: #1A1715;
+  line-height: 1.2;
+}
+
+.dt-client-sub {
+  font-size: 0.75rem;
+  color: #7A7167;
+}
+
+/* Pill Badges */
+.dt-badge {
+  font-size: 0.725rem;
+  font-weight: 700;
+  padding: 0.25rem 0.65rem;
+  border-radius: var(--radius-pill);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.dt-badge.is-new {
+  background: #FEE2E2;
+  color: #991B1B;
+  border: 1px solid #FCA5A5;
+}
+
+.dt-badge.is-progress {
+  background: #FEF3C7;
+  color: #92400E;
+  border: 1px solid #FCD34D;
+}
+
+.dt-badge.is-completed {
+  background: #DCFCE7;
+  color: #166534;
+  border: 1px solid #86EFAC;
+}
+
+.dt-badge.is-sortex {
+  background: #E0E7FF;
+  color: #3730A3;
+  border: 1px solid #A5B4FC;
+}
+
+/* Batch Progress Bars */
+.dt-batch-progress {
+  height: 8px;
+  background: #EAE4D7;
+  border-radius: 4px;
+  overflow: hidden;
+  margin-top: 0.5rem;
+}
+
+.dt-batch-progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, var(--dt-red) 0%, var(--dt-gold) 100%);
+  border-radius: 4px;
+}
+
+/* Action Buttons */
+.dt-action-btn {
+  padding: 0.35rem 0.75rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.775rem;
+  font-weight: 600;
+  border: 1px dashed var(--dt-gold-border);
+  background: #FFFFFF;
+  color: #2D2721;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.dt-action-btn:hover {
+  background: var(--dt-red);
+  color: #FFFFFF;
+  border-color: var(--dt-red);
+}
+
+.dt-action-btn.is-wa {
+  background: #25D366;
+  color: #FFFFFF;
+  border: none;
+}
+
+.dt-action-btn.is-wa:hover {
+  background: #1EBE5D;
+}
+
+.dt-action-btn.active {
+  background: var(--dt-gold);
+  color: #161311;
+  font-weight: 700;
+  border-color: var(--dt-gold);
+}
+
+/* ==========================================================================
+   PAGE CMS DIRECT INLINE EDITABLE STYLING (ZERO POPUPS + IMAGE DROPZONES)
+   ========================================================================== */
+.dt-hindi-tagline {
+  font-family: var(--font-hindi);
+  font-weight: 700;
+  color: var(--dt-red);
+  line-height: 1.3;
+}
+
+.dt-img-placeholder-tag {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #1A1715;
+  letter-spacing: 0.05em;
+}
+
+.dt-size-badge {
+  font-family: var(--font-num);
+  font-size: 0.725rem;
+  font-weight: 600;
+  padding: 0.15rem 0.5rem;
+  background: #FAF8F5;
+  color: #3C352E;
+  border-radius: var(--radius-pill);
+  border: 1px dashed var(--dt-gold-border);
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.dt-cms-section-nav {
+  background: #FFFFFF;
+  border-bottom: 2px solid rgba(200, 157, 66, 0.2);
+  position: sticky;
+  top: 60px;
+  z-index: 850;
+  padding: 0.65rem 1.5rem;
+  display: flex;
+  gap: 0.5rem;
+  overflow-x: auto;
+  white-space: nowrap;
+  scrollbar-width: thin;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+}
+
+.dt-cms-section-nav::-webkit-scrollbar {
+  height: 4px;
+}
+
+.dt-cms-section-nav::-webkit-scrollbar-thumb {
+  background: var(--dt-gold);
+  border-radius: 4px;
+}
+
+.dt-cms-tab-btn {
+  padding: 0.45rem 0.95rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.8rem;
+  font-weight: 700;
+  border: 1.5px dashed var(--dt-gold-border);
+  background: var(--admin-bg);
+  color: #5A5046;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  text-decoration: none;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+
+.dt-cms-tab-btn:hover {
+  background: var(--dt-gold-light);
+  color: var(--dt-gold-dark);
+  border-color: var(--dt-gold);
+}
+
+.dt-cms-tab-btn.active {
+  background: var(--dt-red);
+  color: #FFFFFF;
+  border-color: var(--dt-red);
+  border-style: solid;
+  box-shadow: 0 4px 12px rgba(184, 29, 36, 0.3);
+}
+
+.dt-cms-tab-btn.active i {
+  color: #FFFFFF !important;
+}
+
+/* Section Content Panes */
+.dt-cms-pane {
+  display: none;
+}
+
+.dt-cms-pane.active {
+  display: block;
+  animation: dtCmsFade 0.25s ease;
+}
+
+@keyframes dtCmsFade {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Direct Section Containers */
+.dt-cms-section-box {
+  background: #FFFFFF;
+  border-radius: 16px;
+  border: 1.5px solid rgba(200, 157, 66, 0.25);
+  padding: 1.75rem;
+  margin-bottom: 2rem;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+  position: relative;
+}
+
+.dt-cms-section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1.5px dashed rgba(200, 157, 66, 0.35);
+}
+
+.dt-cms-section-header .dt-admin-card-title {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #1A1715;
+  margin-top: 0.35rem;
+  margin-bottom: 0.25rem;
+}
+
+/* Studio Section Step / Phase Badges */
+.dt-studio-badge {
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.35rem 0.85rem;
+  border-radius: var(--radius-pill);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.dt-studio-badge.is-brand {
+  background: #FEE2E2;
+  color: #991B1B;
+  border: 1px solid #FCA5A5;
+}
+
+.dt-studio-badge.is-gold {
+  background: #FEF3C7;
+  color: #92400E;
+  border: 1px solid #FCD34D;
+}
+
+.dt-studio-badge.is-lab {
+  background: #E0E7FF;
+  color: #3730A3;
+  border: 1px solid #C7D2FE;
+}
+
+.dt-studio-badge.is-chef {
+  background: #ECFDF5;
+  color: #065F46;
+  border: 1px solid #A7F3D0;
+}
+
+/* Direct Editable Cards with Visual Grouping */
+.dt-direct-card {
+  background: #FAF8F5;
+  border-radius: 14px;
+  border: 1.5px solid rgba(200, 157, 66, 0.22);
+  padding: 1.35rem;
+  height: auto;
+  position: relative;
+  transition: all 0.25s ease;
+}
+
+.dt-direct-card.h-100 {
+  height: 100% !important;
+}
+
+.dt-direct-card:hover {
+  border-color: var(--dt-gold);
+  background: #FFFFFF;
+  box-shadow: 0 6px 18px rgba(200, 157, 66, 0.08);
+}
+
+.dt-card-subtitle-badge {
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.25rem 0.65rem;
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-bottom: 0.85rem;
+}
+
+/* Form Controls Inside CMS */
+.dt-cms-section-box .form-label,
+.dt-direct-card .form-label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #2D2721;
+  margin-bottom: 0.35rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.dt-field-hint {
+  font-size: 0.725rem;
+  font-weight: 500;
+  color: #7A7167;
+}
+
+.dt-cms-section-box .form-control,
+.dt-cms-section-box .form-select,
+.dt-direct-card .form-control,
+.dt-direct-card .form-select {
+  border: 1.5px solid rgba(200, 157, 66, 0.35);
+  font-size: 0.875rem;
+  padding: 0.55rem 0.85rem;
+  border-radius: 8px;
+  background: #FFFFFF;
+  color: #1A1715;
+  transition: all 0.2s ease;
+}
+
+.dt-cms-section-box textarea.form-control,
+.dt-direct-card textarea.form-control {
+  line-height: 1.6;
+  font-family: inherit;
+}
+
+.dt-cms-section-box .form-control:focus,
+.dt-direct-card .form-control:focus {
+  border-color: var(--dt-red);
+  background: #FFFFFF;
+  box-shadow: 0 0 0 3px rgba(184, 29, 36, 0.12);
+  outline: none;
+}
+
+/* Interactive Image Upload Dropzone */
+.dt-upload-box {
+  border: 1.5px dashed rgba(200, 157, 66, 0.6);
+  background: #FFFFFF;
+  border-radius: 12px;
+  padding: 0.85rem;
+  text-align: center;
+  position: relative;
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.dt-upload-box:hover,
+.dt-upload-box.dragover {
+  border-color: var(--dt-red);
+  background: #FDF6E2;
+}
+
+.dt-upload-preview-wrap {
+  width: 100%;
+  height: 180px;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #F0EAE1;
+  position: relative;
+  margin-bottom: 0.65rem;
+  border: 1px solid rgba(0,0,0,0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dt-upload-preview-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: transform 0.3s ease;
+}
+
+.dt-upload-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #966F1E;
+  font-size: 0.775rem;
+  font-weight: 600;
+}
+
+.dt-upload-placeholder i {
+  font-size: 2.5rem;
+  color: var(--dt-gold);
+  margin-bottom: 0.25rem;
+}
+
+.dt-upload-actions {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: center;
+  align-items: center;
+}
+
+.dt-btn-upload-trigger {
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.35rem 0.75rem;
+  border-radius: 6px;
+  background: var(--dt-gold-light);
+  color: var(--dt-gold-dark);
+  border: 1px solid var(--dt-gold);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  text-decoration: none;
+}
+
+.dt-btn-upload-trigger:hover {
+  background: var(--dt-gold);
+  color: #FFFFFF;
+}
+
+.dt-btn-img-remove {
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.35rem 0.65rem;
+  border-radius: 6px;
+  background: #FEE2E2;
+  color: #DC2626;
+  border: 1px solid #FCA5A5;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.dt-btn-img-remove:hover {
+  background: #DC2626;
+  color: #FFFFFF;
+}
+
+.dt-upload-spinner {
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.85);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--dt-red);
+  z-index: 10;
+  border-radius: 8px;
+}
+
+/* Product & Recipe Admin Cards */
+.dt-product-admin-card,
+.dt-recipe-admin-card {
+  background: #FFFFFF;
+  border-radius: 16px;
+  border: 1.5px dashed var(--dt-gold-border);
+  overflow: hidden;
+  transition: all 0.25s ease;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.dt-product-admin-card:hover,
+.dt-recipe-admin-card:hover {
+  border-color: var(--dt-gold);
+  transform: translateY(-4px);
+  box-shadow: 0 10px 28px rgba(200, 157, 66, 0.12);
+}
+
+/* Floating Toast */
+.dt-cms-toast {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 10500;
+  background: #161311;
+  color: #FFFFFF;
+  border-left: 4px solid var(--dt-gold);
+  padding: 0.85rem 1.35rem;
+  border-radius: 12px;
+  box-shadow: var(--shadow-lg);
+  display: none;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Admin Footer */
+.dt-admin-footer {
+  padding: 1.25rem 2rem;
+  border-top: 1px solid rgba(200, 157, 66, 0.2);
+  background: #FFFFFF;
+  margin-top: auto;
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 991px) {
+  .dt-admin-sidebar {
+    position: fixed;
+    transform: translateX(-100%);
+  }
+
+  .dt-admin-sidebar.show {
+    transform: translateX(0);
+  }
+
+  .dt-admin-content {
+    padding: 1.25rem;
+  }
+}
+
+/* ==========================================================================
+   FRONTEND-MIRRORED CMS STUDIO COMPONENTS & VISUAL CARDS
+   ========================================================================== */
+
+/* Section Eyebrow (Frontend Signature) */
+.dt-section-eyebrow {
+  font-family: var(--font-body);
+  font-size: 0.725rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--dt-gold-dark);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.85rem;
+  background: #FFFFFF;
+  border: 1px dashed var(--dt-gold-border);
+  border-radius: var(--radius-pill);
+}
+
+.dt-section-eyebrow.is-gold {
+  background: var(--dt-gold-light);
+  color: var(--dt-gold-dark);
+  border-color: var(--dt-gold);
+}
+
+/* 4-Step Cold Milling Process Cards */
+.dt-step-process-card {
+  background: #FFFFFF;
+  border: 1.5px dashed var(--dt-gold-border);
+  border-radius: var(--radius-card);
+  padding: 1.5rem 1.35rem;
+  height: 100%;
+  position: relative;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+}
+
+.dt-step-process-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--dt-red);
+  box-shadow: 0 10px 25px rgba(184, 29, 36, 0.08);
+}
+
+.dt-step-num {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--dt-red);
+  color: #FFFFFF;
+  font-family: var(--font-num);
+  font-size: 0.95rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 0.85rem;
+  box-shadow: 0 4px 10px rgba(184, 29, 36, 0.25);
+  transition: transform 0.3s ease, background 0.3s ease;
+}
+
+.dt-step-process-card:hover .dt-step-num {
+  transform: scale(1.1);
+  background: var(--dt-gold-dark);
+}
+
+/* Purity Metric Cards (Why DT Beats Industrial) */
+.dt-purity-metric-card {
+  background: #FFFFFF;
+  border: 1.5px dashed var(--dt-gold-border);
+  border-radius: 14px;
+  padding: 1.25rem 1rem;
+  text-align: center;
+  height: 100%;
+  transition: all 0.25s ease;
+}
+
+.dt-purity-metric-card:hover {
+  border-color: var(--dt-red);
+  transform: translateY(-3px);
+  box-shadow: 0 6px 18px rgba(184, 29, 36, 0.08);
+}
+
+.dt-purity-metric-val {
+  font-family: var(--font-num);
+  font-size: 1.85rem;
+  font-weight: 800;
+  color: var(--dt-red);
+  line-height: 1.1;
+  margin-bottom: 0.25rem;
+}
+
+.dt-purity-metric-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--dt-gold-light);
+  border: 1px dashed var(--dt-gold);
+  color: var(--dt-gold-dark);
+  font-size: 1.4rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 0.65rem auto;
+}
+
+/* Luxury Comparison Table */
+.dt-comparison-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: #FFFFFF;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1.5px dashed var(--dt-gold-border);
+}
+
+.dt-comparison-table th {
+  background: #FAF6EE;
+  color: #3C352E;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.85rem;
+  padding: 1rem 1.25rem;
+  border-bottom: 1.5px dashed var(--dt-gold-border);
+}
+
+.dt-comparison-table td {
+  padding: 0.85rem 1.15rem;
+  border-bottom: 1px solid rgba(200, 157, 66, 0.18);
+  font-size: 0.85rem;
+  vertical-align: middle;
+}
+
+.dt-comparison-table tr:last-child td {
+  border-bottom: none;
+}
+
+.dt-comparison-table tr:hover td {
+  background: #FDFBF7;
+}
+
+/* Wisdom Cards (Craft Secret, Lab Nutrition, Chef Tip, Storage) */
+.dt-wisdom-admin-card {
+  background: #FFFFFF;
+  border-radius: 14px;
+  border: 1.5px dashed var(--dt-gold-border);
+  padding: 1.35rem;
+  height: 100%;
+  transition: all 0.25s ease;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+}
+
+.dt-wisdom-admin-card:hover {
+  border-color: var(--dt-gold);
+  box-shadow: 0 8px 24px rgba(200, 157, 66, 0.1);
+}
+
+.dt-wisdom-admin-card.is-chef {
+  background: #FFFDF7;
+  border-color: rgba(200, 157, 66, 0.45);
+}
+
+.dt-wisdom-admin-card.is-lab {
+  background: #F9FBFE;
+  border-color: rgba(99, 102, 241, 0.3);
+}
+
+.dt-wisdom-admin-card.is-storage {
+  background: #F8FDF9;
+  border-color: rgba(34, 197, 94, 0.3);
+}
+
+/* Testimonial Review Admin Cards */
+.dt-review-admin-card {
+  background: #FFFFFF;
+  border-radius: 14px;
+  border: 1.5px dashed var(--dt-gold-border);
+  padding: 1.35rem;
+  height: 100%;
+  position: relative;
+  transition: all 0.25s ease;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.03);
+}
+
+.dt-review-admin-card:hover {
+  border-color: var(--dt-red);
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgba(184, 29, 36, 0.08);
+}
+
+.dt-review-quote-mark {
+  position: absolute;
+  top: 0.5rem;
+  right: 1rem;
+  font-family: var(--font-display);
+  font-size: 3.2rem;
+  line-height: 1;
+  color: rgba(200, 157, 66, 0.18);
+  pointer-events: none;
+}
+
+/* E-Commerce Pack Size Pill Buttons */
+.dt-ecommerce-pill {
+  padding: 0.35rem 0.85rem;
+  border-radius: var(--radius-pill);
+  background: #FFFFFF;
+  border: 1.5px dashed var(--dt-gold-border);
+  color: #3C352E;
+  font-weight: 600;
+  font-size: 0.775rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transition: all 0.2s ease;
+}
+
+.dt-ecommerce-pill.active,
+.dt-ecommerce-pill:hover {
+  background: var(--dt-red);
+  border-color: var(--dt-red);
+  color: #FFFFFF;
+}
+
+/* Recipe Step & Timing Badges */
+.dt-recipe-step-badge {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--dt-gold-light);
+  border: 1px solid var(--dt-gold);
+  color: var(--dt-gold-dark);
+  font-weight: 800;
+  font-size: 0.8rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.dt-macro-pill-item {
+  background: #FAF8F5;
+  border: 1px dashed var(--dt-gold-border);
+  border-radius: 10px;
+  padding: 0.65rem 0.85rem;
+  text-align: center;
+}
+
+.dt-macro-pill-val {
+  font-family: var(--font-num);
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--dt-red);
+  line-height: 1.1;
+}
+
+.dt-macro-pill-lbl {
+  font-size: 0.7rem;
+  color: #7A7167;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+

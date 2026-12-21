@@ -1,0 +1,64 @@
+# 🔱 DOUBLE TRISHUL FOODS — APACHE CLEAN URL CONFIGURATION
+# Supports Subfolder (Localhost) & Root Domain (Hostinger Cloud)
+
+DirectoryIndex index.php index.html
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # --- Protect internal docs, database SQL dumps, and agent metadata from public HTTP ---
+  RewriteRule ^(docs|database|\.agent|\.agents)(/|$) - [F,L,NC]
+  RewriteRule ^(AGENTS\.md|README\.md)$ - [F,L,NC]
+
+  # --- 0. DO NOT REWRITE ADMIN SUITE REQUESTS ---
+  RewriteCond %{REQUEST_URI} ^/(.*)?admin(/.*)?$ [NC]
+  RewriteRule ^ - [L]
+
+  # --- 1. SEO 301 CANONICAL REDIRECTS (Subfolder & Root Safe) ---
+
+  # A. Redirect /index.php, /home.php to Root
+  RewriteCond %{ENV:REDIRECT_STATUS} ^$
+  RewriteCond %{THE_REQUEST} ^[A-Z]{3,9}\s+(.*)/(index|home)(\.php)?[\s?] [NC]
+  RewriteRule ^(index|home)(\.php)?$ %1/ [R=301,L,NE]
+
+  # B. Redirect old product-detail.php?product=slug to slug
+  RewriteCond %{ENV:REDIRECT_STATUS} ^$
+  RewriteCond %{THE_REQUEST} ^[A-Z]{3,9}\s+(.*)/product-detail\.php\?(?:product|slug)=([^&\s]+) [NC]
+  RewriteRule ^product-detail\.php$ %1/%2? [R=301,L,NE]
+
+  # C. Redirect old recipe-detail.php?recipe=slug to slug
+  RewriteCond %{ENV:REDIRECT_STATUS} ^$
+  RewriteCond %{THE_REQUEST} ^[A-Z]{3,9}\s+(.*)/recipe-detail\.php\?(?:recipe|slug)=([^&\s]+) [NC]
+  RewriteRule ^recipe-detail\.php$ %1/%2? [R=301,L,NE]
+
+  # D. Redirect Old Subfolder URLs to Root (e.g., products/halwai-maida -> halwai-maida)
+  RewriteCond %{ENV:REDIRECT_STATUS} ^$
+  RewriteCond %{THE_REQUEST} ^[A-Z]{3,9}\s+(.*)/products?/([^/\s?]+) [NC]
+  RewriteRule ^products?/([^/]+)$ %1/%2 [R=301,L,NE]
+
+  RewriteCond %{ENV:REDIRECT_STATUS} ^$
+  RewriteCond %{THE_REQUEST} ^[A-Z]{3,9}\s+(.*)/recipes?/([^/\s?]+) [NC]
+  RewriteRule ^recipes?/([^/]+)$ %1/%2 [R=301,L,NE]
+
+  # E. Global .php remover for direct browser requests
+  RewriteCond %{ENV:REDIRECT_STATUS} ^$
+  RewriteCond %{REQUEST_URI} !/admin/ [NC]
+  RewriteCond %{THE_REQUEST} ^[A-Z]{3,9}\s+(.*)/([^/]+)\.php[\s?] [NC]
+  RewriteRule ^([^/]+)\.php$ %1/%2 [R=301,L,NE]
+
+  # --- 2. INTERNAL ROUTING ---
+
+  RewriteRule ^leadership(\.php|\.html)?$ about-us [R=301,L,NC]
+
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteCond %{REQUEST_FILENAME}\.php -f
+  RewriteRule ^([^/]+)/?$ $1.php [NC,L,QSA]
+
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^([a-zA-Z0-9_-]+)/?$ router.php?slug=$1 [NC,L,QSA]
+
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteCond %{REQUEST_FILENAME}\.html -f
+  RewriteRule ^(.*)$ $1.html [NC,L]
+</IfModule>
