@@ -108,6 +108,7 @@ if (!function_exists('dt_render_nav_dropdown_items')) {
           </a>
         </li>
         <li><a href="recipes" class="dt-nav-link <?php echo ($current_page == 'recipes.php' || $current_page == 'recipe-detail.php') ? 'active' : ''; ?>">Recipes</a></li>
+        <li><a href="food-quality" class="dt-nav-link <?php echo ($current_page == 'food-quality.php') ? 'active' : ''; ?>">Food Quality</a></li>
         <li><a href="gallery" class="dt-nav-link <?php echo ($current_page == 'gallery.php') ? 'active' : ''; ?>">Gallery</a></li>
         <li><a href="contact" class="dt-nav-link <?php echo ($current_page == 'contact.php') ? 'active' : ''; ?>">Contact</a></li>
       </ul>
@@ -284,6 +285,15 @@ if (!function_exists('dt_render_nav_dropdown_items')) {
           <span class="dt-mobile-link-left">
             <i class="ri-restaurant-2-line dt-mobile-icon"></i>
             <span class="dt-mobile-title">Recipes</span>
+          </span>
+          <i class="ri-arrow-right-s-line dt-mobile-arrow"></i>
+        </a>
+      </li>
+      <li>
+        <a href="food-quality" class="dt-mobile-link <?php echo ($current_page == 'food-quality.php') ? 'active' : ''; ?>">
+          <span class="dt-mobile-link-left">
+            <i class="ri-shield-check-line dt-mobile-icon"></i>
+            <span class="dt-mobile-title">Food Quality</span>
           </span>
           <i class="ri-arrow-right-s-line dt-mobile-arrow"></i>
         </a>

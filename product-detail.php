@@ -109,8 +109,8 @@ $page_title    = $prod_title . ($prod_subtitle !== '' ? ' (' . $prod_subtitle . 
 $page_desc     = $prod_desc !== '' ? mb_substr($prod_desc, 0, 158) : ($prod_title . ' from Double Trishul Foods, Agra.');
 $page_keywords = $prod_title . ', ' . $prod_category . ', Double Trishul Foods Agra';
 
-$pd_css_ver = file_exists(__DIR__ . '/assets/css/product-detail.css') ? filemtime(__DIR__ . '/assets/css/product-detail.css') : time();
-$extra_css  = '<link rel="stylesheet" href="assets/css/product-detail.css?v=' . $pd_css_ver . '">';
+$pd_css_ver = file_exists(__DIR__ . '/dt v1/assets/css/product-detail.css') ? filemtime(__DIR__ . '/dt v1/assets/css/product-detail.css') : time();
+$extra_css  = '<link rel="stylesheet" href="dt%20v1/assets/css/product-detail.css?v=' . $pd_css_ver . '">';
 
 // Gallery Images (Synced directly from DB image_url & gallery_json)
 $product_gallery = [];
@@ -401,7 +401,7 @@ foreach ($all_other_products as $op) {
 $related_products = array_slice(array_merge($same_cat_rel, $diff_cat_rel), 0, 4);
 
 $first_size = $sizes_arr[0] ?? '';
-$enquiry_url = 'contact.php?product=' . urlencode($prod_title) . ($first_size !== '' ? '&size=' . urlencode($first_size) : '');
+$enquiry_url = 'contact?product=' . urlencode($prod_title) . ($first_size !== '' ? '&size=' . urlencode($first_size) : '');
 
 include __DIR__ . '/includes/header.php';
 include __DIR__ . '/includes/navbar.php';
@@ -661,7 +661,7 @@ include __DIR__ . '/includes/navbar.php';
       'title_2'     => $faq_pd_title_2,
       'hindi'       => $faq_pd_hindi,
       'desc'        => $faq_pd_desc,
-      'contact_url' => 'contact.php?product=' . urlencode($prod_title),
+      'contact_url' => 'contact?product=' . urlencode($prod_title),
       'items'       => $faqs,
     ];
     include __DIR__ . '/includes/faq-section.php';

@@ -25,15 +25,15 @@ include 'includes/navbar.php';
       </p>
 
       <div class="d-flex justify-content-center gap-3 flex-wrap">
-        <a href="index.php" class="dt-btn dt-btn-primary dt-btn-shimmer">
+        <a href="./" class="dt-btn dt-btn-primary dt-btn-shimmer">
           <i class="ri-home-4-line"></i>
           <span>Back to Home</span>
         </a>
-        <a href="products.php" class="dt-btn dt-btn-secondary">
+        <a href="products" class="dt-btn dt-btn-secondary">
           <i class="ti ti-wheat"></i>
           <span>Explore Products</span>
         </a>
-        <a href="contact.php" class="dt-btn dt-btn-secondary">
+        <a href="contact" class="dt-btn dt-btn-secondary">
           <i class="ri-customer-service-2-line"></i>
           <span>Contact Support</span>
         </a>

@@ -20,9 +20,10 @@ if ($slug !== '' && function_exists('db_fetch_one')) {
     );
 
     if ($product_match) {
-        $_GET['product'] = $product_match['slug'];
-        $_GET['slug'] = $product_match['slug'];
-        require __DIR__ . '/product-detail.php';
+        // Product detail pages are unlinked — route cleanly to the Products catalog
+        $p_row = db_fetch_one("SELECT `is_premium` FROM `products` WHERE `slug` = :s LIMIT 1", ['s' => $product_match['slug']]);
+        $target = (!empty($p_row['is_premium']) && (int)$p_row['is_premium'] === 1) ? 'products?range=premium#catalog' : 'products?range=normal#catalog';
+        header('Location: ' . $target, true, 302);
         exit;
     }
 

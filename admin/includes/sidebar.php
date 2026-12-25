@@ -37,31 +37,45 @@ $admin_current = basename($_SERVER['PHP_SELF']);
             </a>
           </li>
           <li>
-            <a href="home-cms.php" class="dt-sidebar-link <?php echo ($admin_current == 'home-cms.php') ? 'active' : ''; ?>">
-              <i class="ri-layout-masonry-line" style="color: var(--dt-gold);"></i>
+            <a href="home2-cms.php" class="dt-sidebar-link <?php echo ($admin_current == 'home2-cms.php') ? 'active' : ''; ?>">
+              <i class="ri-layout-masonry-line" style="color: var(--dt-red);"></i>
               <span class="dt-nav-label">Home Page CMS</span>
-              <span class="dt-nav-pill">12</span>
             </a>
           </li>
           <li>
-            <a href="about-cms.php" class="dt-sidebar-link <?php echo ($admin_current == 'about-cms.php') ? 'active' : ''; ?>">
-              <i class="ri-history-line" style="color: var(--dt-gold);"></i>
+            <a href="about2-cms.php" class="dt-sidebar-link <?php echo ($admin_current == 'about2-cms.php') ? 'active' : ''; ?>">
+              <i class="ri-history-line" style="color: var(--dt-red);"></i>
               <span class="dt-nav-label">About Us CMS</span>
-              <span class="dt-nav-pill">10</span>
+            </a>
+          </li>
+          <li>
+            <a href="quality2-cms.php" class="dt-sidebar-link <?php echo ($admin_current == 'quality2-cms.php') ? 'active' : ''; ?>">
+              <i class="ri-shield-check-line" style="color: var(--dt-red);"></i>
+              <span class="dt-nav-label">Food Quality CMS</span>
             </a>
           </li>
           <li>
             <a href="contact-cms.php" class="dt-sidebar-link <?php echo ($admin_current == 'contact-cms.php') ? 'active' : ''; ?>">
               <i class="ri-phone-line" style="color: var(--dt-gold);"></i>
+              <span class="dt-nav-label">Contact Info &amp; Maps</span>
+            </a>
+          </li>
+          <li>
+            <a href="contact2-cms.php" class="dt-sidebar-link <?php echo ($admin_current == 'contact2-cms.php') ? 'active' : ''; ?>">
+              <i class="ri-customer-service-2-line" style="color: var(--dt-red);"></i>
               <span class="dt-nav-label">Contact Page CMS</span>
-              <span class="dt-nav-pill">5</span>
             </a>
           </li>
           <li>
             <a href="gallery-cms.php" class="dt-sidebar-link <?php echo ($admin_current == 'gallery-cms.php') ? 'active' : ''; ?>">
               <i class="ri-gallery-line" style="color: var(--dt-gold);"></i>
-              <span class="dt-nav-label">Gallery CMS</span>
-              <span class="dt-nav-pill">2</span>
+              <span class="dt-nav-label">Gallery Photos</span>
+            </a>
+          </li>
+          <li>
+            <a href="gallery2-cms.php" class="dt-sidebar-link <?php echo ($admin_current == 'gallery2-cms.php') ? 'active' : ''; ?>">
+              <i class="ri-image-2-line" style="color: var(--dt-red);"></i>
+              <span class="dt-nav-label">Gallery Page CMS</span>
             </a>
           </li>
         </ul>
@@ -75,6 +89,12 @@ $admin_current = basename($_SERVER['PHP_SELF']);
             </a>
           </li>
           <li>
+            <a href="products2-cms.php" class="dt-sidebar-link <?php echo ($admin_current == 'products2-cms.php') ? 'active' : ''; ?>">
+              <i class="ri-shopping-bag-3-line" style="color: var(--dt-red);"></i>
+              <span class="dt-nav-label">Products Page CMS</span>
+            </a>
+          </li>
+          <li>
             <a href="product-detail-cms.php" class="dt-sidebar-link <?php echo ($admin_current == 'product-detail-cms.php') ? 'active' : ''; ?>">
               <i class="ri-edit-box-line" style="color: var(--dt-gold);"></i>
               <span class="dt-nav-label">Product Studio</span>
@@ -84,6 +104,12 @@ $admin_current = basename($_SERVER['PHP_SELF']);
             <a href="recipes-cms.php" class="dt-sidebar-link <?php echo ($admin_current == 'recipes-cms.php') ? 'active' : ''; ?>">
               <i class="ri-restaurant-fill" style="color: var(--dt-gold);"></i>
               <span class="dt-nav-label">Recipes Catalog</span>
+            </a>
+          </li>
+          <li>
+            <a href="recipes2-cms.php" class="dt-sidebar-link <?php echo ($admin_current == 'recipes2-cms.php') ? 'active' : ''; ?>">
+              <i class="ri-restaurant-2-line" style="color: var(--dt-red);"></i>
+              <span class="dt-nav-label">Recipes Page CMS</span>
             </a>
           </li>
           <li>
@@ -115,7 +141,7 @@ $admin_current = basename($_SERVER['PHP_SELF']);
             </a>
           </li>
           <li>
-            <a href="../index.php" target="_blank" class="dt-sidebar-link" style="color: #E5C16C;">
+            <a href="../" target="_blank" class="dt-sidebar-link" style="color: #E5C16C;">
               <i class="ri-external-link-line" style="color: #E5C16C;"></i>
               <span class="dt-nav-label">View Live Website</span>
             </a>

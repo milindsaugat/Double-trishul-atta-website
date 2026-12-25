@@ -15,14 +15,59 @@ document.addEventListener('DOMContentLoaded', () => {
     setInterval(updateClock, 1000);
   }
 
-  // 2. Mobile Sidebar Toggle
+  // 2. Mobile Sidebar Toggle + Outside Click Close + Sticky Header Height Sync
   const sidebarToggle = document.getElementById('sidebarToggle');
   const sidebar = document.getElementById('adminSidebar');
-  if (sidebarToggle && sidebar) {
-    sidebarToggle.addEventListener('click', () => {
+  const topBar = document.querySelector('.dt-admin-header, .dt-admin-topbar');
+
+  const syncAdminTopHeight = () => {
+    if (!topBar) return;
+    const h = Math.round(topBar.getBoundingClientRect().height);
+    if (h > 40) document.documentElement.style.setProperty('--admin-top-h', `${h}px`);
+  };
+  syncAdminTopHeight();
+  window.addEventListener('resize', syncAdminTopHeight, { passive: true });
+
+  // Inject mobile hamburger inside .dt-admin-header pages that don't have #sidebarToggle
+  let activeToggle = sidebarToggle;
+  if (!activeToggle && topBar && sidebar) {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'dt-icon-btn d-lg-none me-2';
+    btn.id = 'sidebarToggle';
+    btn.setAttribute('aria-label', 'Toggle sidebar menu');
+    btn.innerHTML = '<i class="ri-menu-2-line"></i>';
+    topBar.insertBefore(btn, topBar.firstChild);
+    activeToggle = btn;
+  }
+
+  if (activeToggle && sidebar) {
+    activeToggle.addEventListener('click', (e) => {
+      e.stopPropagation();
       sidebar.classList.toggle('show');
     });
+    document.addEventListener('click', (e) => {
+      if (window.innerWidth <= 991 && sidebar.classList.contains('show')) {
+        if (!sidebar.contains(e.target) && !activeToggle.contains(e.target)) {
+          sidebar.classList.remove('show');
+        }
+      }
+    });
   }
+
+  // Generic inline tab switcher safeguard for any CMS page with .dt-cms-tab-btn
+  document.querySelectorAll('.dt-cms-section-nav .dt-cms-tab-btn[data-target]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const targetId = btn.getAttribute('data-target');
+      const targetPane = targetId ? document.getElementById(targetId) : null;
+      if (!targetPane) return;
+      document.querySelectorAll('.dt-cms-section-nav .dt-cms-tab-btn').forEach((b) => b.classList.remove('active'));
+      document.querySelectorAll('.dt-cms-pane').forEach((p) => p.classList.remove('active'));
+      btn.classList.add('active');
+      targetPane.classList.add('active');
+      syncAdminTopHeight();
+    });
+  });
 
   // 3. Search Filter in Enquiries Table
   const searchInput = document.getElementById('enquirySearch');

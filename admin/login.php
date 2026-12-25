@@ -72,9 +72,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   <style>
     body {
       min-height: 100vh;
-      background: linear-gradient(155deg, #FAF5EB 0%, #FFFFFF 55%, #F5EFE3 100%);
+      background: linear-gradient(155deg, #FDF5F6 0%, #FFFFFF 55%, #F6F4F4 100%);
       font-family: 'Inter', 'DM Sans', sans-serif;
-      color: #2C221A;
+      color: #1F1213;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -84,17 +84,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
       width: 100%;
       max-width: 440px;
       background: #FFFFFF;
-      border: 1.5px dashed rgba(198, 154, 50, 0.58);
-      border-radius: 24px;
+      border: 1px solid rgba(197, 31, 43, 0.16);
+      border-radius: 22px;
       padding: 2.35rem 2.1rem;
-      box-shadow: 0 22px 50px rgba(56, 42, 34, 0.09);
+      box-shadow: 0 22px 50px rgba(31, 10, 12, 0.08);
     }
     .dt-login-title {
       font-family: 'DM Sans', 'Inter', sans-serif;
       font-size: 1.5rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      color: #2C221A;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: #1F1213;
     }
     .dt-login-hindi {
       font-family: 'Tiro Devanagari Hindi', serif;
@@ -102,8 +102,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
       font-size: 0.95rem;
     }
     .form-control {
-      border: 1.5px dashed rgba(198, 154, 50, 0.5);
-      border-radius: 12px;
+      border: 1px solid rgba(31, 10, 12, 0.16);
+      border-radius: 10px;
       padding: 0.7rem 0.95rem;
       font-size: 0.92rem;
     }
@@ -123,7 +123,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
       transition: background-color 180ms ease, transform 180ms ease;
     }
     .dt-login-btn:hover {
-      background-color: #A11722;
+      background-color: #9B1620;
       color: #FFFFFF;
       transform: translateY(-1px);
     }

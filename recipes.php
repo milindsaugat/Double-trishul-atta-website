@@ -1,206 +1,197 @@
 <?php
+/**
+ * 🔱 DOUBLE TRISHUL FOODS — RECIPES PAGE 2 (Red & White Edition)
+ * Pulls live recipes from MySQL `recipes` table + CMS config `recipes2_config`.
+ */
 require_once __DIR__ . '/includes/db.php';
 
-$page_title = "Nourishing Recipes — Double Trishul Foods | Agra";
-$page_desc = "Explore delicious authentic North Indian recipes made with Double Trishul Chakki Atta, Chana Besan, and pure unpolished pulses. Step-by-step guides and chef tips.";
-$page_keywords = "Double Trishul Recipes, Besan Chilla, Soft Phulka Roti, Dal Tadka, Besan Ladoo, Aloo Paratha, Moong Halwa, Agra Food";
-
-// Fetch all recipes from MySQL
-$all_recipes = db_fetch_all("SELECT * FROM `recipes` ORDER BY `id` ASC");
-
-// Fetch master recipe categories
-$master_recipe_categories = get_master_recipe_categories();
-
-// Category counting
-$cat_counts = [
-    'all' => count($all_recipes)
+$r2_cfg = [
+    'hero' => [
+        'eyebrow' => 'Double Trishul Kitchen · Vegetarian Recipes',
+        'title_1' => 'Everyday Meals Made',
+        'title_2' => 'With Pure Staples.',
+        'desc'    => 'Simple, homestyle vegetarian recipes crafted with Double Trishul Chakki Atta, Besan, Sooji, Kesari Rawa, Daliya, Poha and Soya.',
+        'img'     => 'uploads/cms/h2-hero-family-spread.jpg',
+    ],
+    'cta' => [
+        'title' => 'Stock these essentials in your kitchen or store.',
+        'sub'   => 'Explore all 24 Double Trishul food products or call our Agra office directly.',
+    ],
 ];
-foreach ($master_recipe_categories as $mc) {
-    $cat_counts[$mc] = 0;
-}
-foreach ($all_recipes as $rc) {
-    $c = trim($rc['category'] ?? '');
-    if (isset($cat_counts[$c])) {
-        $cat_counts[$c]++;
-    } else {
-        $cat_counts[$c] = 1;
-        if (!in_array($c, $master_recipe_categories) && !empty($c)) {
-            $master_recipe_categories[] = $c;
+
+$site_contact = get_site_contact();
+$recipes = [];
+
+if (is_db_connected()) {
+    $row = db_fetch_one("SELECT `setting_value` FROM `site_settings` WHERE `setting_key` = 'recipes2_config'");
+    if (!empty($row['setting_value'])) {
+        $dec = json_decode($row['setting_value'], true);
+        if (is_array($dec)) {
+            foreach (['hero', 'cta'] as $k) {
+                if (!empty($dec[$k]) && is_array($dec[$k])) $r2_cfg[$k] = array_replace_recursive($r2_cfg[$k], $dec[$k]);
+            }
         }
     }
+
+    $recipes = db_fetch_all("SELECT `id`, `slug`, `title`, `category`, `prep_time`, `cook_time`, `image_url` FROM `recipes` ORDER BY `id` ASC");
 }
 
+if (empty($recipes)) {
+    $recipes = [
+        ['slug' => 'crispy-vegetable-besan-chilla', 'title' => 'Crispy Vegetable Besan Chilla', 'category' => 'Breakfast & Snacks', 'prep_time' => '10 Mins', 'image_url' => 'uploads/cms/rec2-besan-chilla.jpg'],
+        ['slug' => 'soft-fluffy-rava-idli',         'title' => 'Soft & Fluffy Rava Idli',       'category' => 'Breakfast & Snacks', 'prep_time' => '15 Mins', 'image_url' => 'uploads/cms/rec2-rava-idli.jpg'],
+        ['slug' => 'healthy-masala-missi-roti',     'title' => 'Healthy Masala Missi Roti',     'category' => 'Rotis & Breads',     'prep_time' => '15 Mins', 'image_url' => 'uploads/cms/rec2-missi-roti.jpg'],
+        ['slug' => 'double-trishul-poha',           'title' => 'Double Trishul Poha',           'category' => 'Breakfast & Snacks', 'prep_time' => '10 Mins', 'image_url' => 'uploads/cms/rec2-poha.jpg'],
+        ['slug' => 'classic-kesari-rawa-halwa',     'title' => 'Classic Kesari Rawa Halwa',     'category' => 'Sweets & Desserts',  'prep_time' => '5 Mins',  'image_url' => 'uploads/cms/rec2-kesari-halwa.jpg'],
+    ];
+}
 
-// Fetch Recipes Hero Setting
-$rec_hero_setting = db_fetch_one("SELECT setting_value FROM `site_settings` WHERE `setting_key` = 'recipes_sec_hero'");
-$rec_hero = !empty($rec_hero_setting['setting_value']) ? json_decode($rec_hero_setting['setting_value'], true) : [
-    'title_1' => 'NOURISHING',
-    'title_2' => 'TRADITIONAL RECIPES.',
-    'bg_image' => 'https://images.unsplash.com/photo-1500937386664-56d1dfef3854?q=80&w=2070&auto=format&fit=crop'
-];
+// Build dynamic categories & counts
+$cat_counts = ['All' => count($recipes)];
+foreach ($recipes as $rc) {
+    $c = trim((string)($rc['category'] ?? 'Kitchen'));
+    if ($c === '') $c = 'Kitchen';
+    $cat_counts[$c] = ($cat_counts[$c] ?? 0) + 1;
+}
 
-include 'includes/header.php';
-include 'includes/navbar.php';
+$h2_css_ver = is_file(__DIR__ . '/assets/css/home-2.css')   ? filemtime(__DIR__ . '/assets/css/home-2.css')   : time();
+$vp_css_ver = is_file(__DIR__ . '/assets/css/v2-pages.css') ? filemtime(__DIR__ . '/assets/css/v2-pages.css') : time();
+$vp_js_ver  = is_file(__DIR__ . '/assets/js/v2-pages.js')   ? filemtime(__DIR__ . '/assets/js/v2-pages.js')   : time();
 ?>
-
-<main>
-    <!-- ========================================================================
-         HERO SECTION (Matching Global Standard & Home Page Opacity)
-         ======================================================================== -->
-    <section class="hero-section" id="page-hero">
-      <div class="hero-slide dt-page-hero-slide">
-        <div class="hero-bg" style="background-image: url('<?php echo htmlspecialchars($rec_hero['bg_image'] ?? 'https://images.unsplash.com/photo-1500937386664-56d1dfef3854?q=80&w=2070&auto=format&fit=crop'); ?>');"></div>
-        <?php 
-          $rec_title_1 = $rec_hero['title_1'] ?? 'NOURISHING';
-          $rec_title_2 = $rec_hero['title_2'] ?? 'TRADITIONAL RECIPES.';
-          if (!empty(trim($rec_title_1)) || !empty(trim($rec_title_2))): 
-        ?>
-        <div class="hero-overlay"></div>
-        <div class="dt-container">
-          <div class="hero-content" style="max-width: 680px;" data-aos="fade-up">
-            <div class="mb-2">
-              <span class="dt-section-eyebrow is-gold mb-0 d-inline-flex align-items-center gap-1">
-                <i class="ri-restaurant-fill"></i> Double Trishul Master Kitchen
-              </span>
-            </div>
-            <div class="dt-hindi-tagline mb-2">घर का स्वाद, डबल त्रिशूल के साथ</div>
-            <h1 class="dt-section-title fs-1 mb-3">
-              <span><?php echo htmlspecialchars($rec_title_1); ?></span> <br><span class="text-red"><?php echo htmlspecialchars($rec_title_2); ?></span>
-            </h1>
-            <p class="hero-desc mb-4">
-              Simple, wholesome, and delicious Indian home recipes crafted with our cold stone-ground Chakki Atta, pure Chana Besan, and unpolished dals.
-            </p>
-            <div>
-              <a href="#recipe-catalog" class="dt-btn dt-btn-primary dt-btn-shimmer">
-                <span>Explore Recipes</span>
-                <i class="ri-arrow-down-line"></i>
-              </a>
-            </div>
-          </div>
-        </div>
-        <?php endif; ?>
-      </div>
-    </section>
-
-    <!-- ========================================================================
-         CATEGORY FILTERS + RECIPES GRID (3-Column Layout)
-         ======================================================================== -->
-    <section class="section-py bg-canvas" id="recipe-catalog">
-      <div class="dt-container">
-        
-        <!-- Filter Tabs -->
-        <div class="text-center mb-5" data-aos="fade-up">
-          <div class="d-flex justify-content-center gap-2 flex-wrap">
-            <button class="dt-ecommerce-pill active dt-recipe-filter" data-category="all">
-              <i class="ri-apps-2-line me-1"></i> All Recipes (<?php echo $cat_counts['all']; ?>)
-            </button>
-            <?php foreach ($master_recipe_categories as $m_cat): ?>
-              <?php $c_cnt = $cat_counts[$m_cat] ?? 0; ?>
-              <button class="dt-ecommerce-pill dt-recipe-filter" data-category="<?php echo htmlspecialchars($m_cat); ?>">
-                <i class="<?php echo htmlspecialchars(get_recipe_category_icon($m_cat)); ?> me-1"></i> <?php echo htmlspecialchars($m_cat); ?> (<?php echo $c_cnt; ?>)
-              </button>
-            <?php endforeach; ?>
-
-          </div>
-        </div>
-
-        <!-- Recipe Cards in 3-Column Grid -->
-        <div class="row g-4 justify-content-center" id="recipeCardsGrid">
-          
-          <?php foreach ($all_recipes as $idx => $r): ?>
-            <div class="col-lg-4 col-md-6 dt-recipe-item d-flex" data-category="<?php echo htmlspecialchars($r['category']); ?>" data-aos="fade-up" data-aos-delay="<?php echo (100 + ($idx % 3) * 50); ?>">
-              <article class="dt-recipe-card">
-                <!-- Visual Dish Image Frame -->
-                <div class="dt-recipe-media">
-                  <?php if (!empty($r['image_url'])): ?>
-                    <img src="<?php echo htmlspecialchars($r['image_url']); ?>" alt="<?php echo htmlspecialchars($r['title']); ?>" loading="lazy">
-                  <?php else: ?>
-                    <div class="text-center text-muted p-3" style="position: relative; z-index: 2;">
-                      <i class="ri-restaurant-line text-danger" style="font-size: 2.4rem; opacity: 0.85;"></i>
-                      <div class="small fw-semibold mt-1">100% Pure Vegetarian</div>
-                      <div style="font-size: 0.72rem; color: #888;">Double Trishul Kitchen</div>
-                    </div>
-                  <?php endif; ?>
-
-                  <?php if (!empty($r['time_text'])): ?>
-                    <span class="dt-recipe-time-pill">
-                      <i class="ri-time-line" aria-hidden="true"></i>
-                      <span><?php echo htmlspecialchars($r['time_text']); ?></span>
-                    </span>
-                  <?php endif; ?>
-                  <span class="dt-recipe-ing-pill">
-                    <?php echo htmlspecialchars($r['badge'] ?: '100% Pure'); ?>
-                  </span>
-                </div>
-
-                <div class="dt-recipe-body">
-                  <div class="dt-recipe-meta">
-                    <span class="dt-recipe-cat-chip">
-                      <i class="ri-restaurant-line" aria-hidden="true"></i>
-                      <span><?php echo htmlspecialchars($r['category']); ?></span>
-                    </span>
-                    <?php if (!empty($r['servings'])): ?>
-                      <span class="dt-recipe-servings">
-                        <i class="ri-user-smile-line" aria-hidden="true"></i>
-                        <span><?php echo htmlspecialchars($r['servings']); ?></span>
-                      </span>
-                    <?php endif; ?>
-                  </div>
-
-                  <h3 class="dt-recipe-title"><?php echo htmlspecialchars($r['title']); ?></h3>
-                  <?php if (!empty($r['hindi_title'])): ?>
-                    <div class="dt-recipe-hindi"><?php echo htmlspecialchars($r['hindi_title']); ?></div>
-                  <?php endif; ?>
-
-                  <p class="dt-recipe-desc">
-                    <?php echo htmlspecialchars($r['description']); ?>
-                  </p>
-
-                  <div class="dt-recipe-footer">
-                    <span class="dt-recipe-veg">
-                      <span class="dt-recipe-veg-dot" aria-hidden="true"></span>
-                      <span>100% Pure Veg</span>
-                    </span>
-                    <a href="<?php echo urlencode($r['slug']); ?>" class="dt-recipe-cta-btn">
-                      <span>Read Recipe</span>
-                      <i class="ri-arrow-right-line" aria-hidden="true"></i>
-                    </a>
-                  </div>
-                </div>
-              </article>
-            </div>
-          <?php endforeach; ?>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- ========================================================================
-         MASTER UNIVERSAL ORDER CTA BANNER (Synchronized Globally)
-         ======================================================================== -->
-    <?php include 'includes/cta-banner.php'; ?>
-  </main>
-
-  <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      const filterBtns = document.querySelectorAll('.dt-recipe-filter');
-      const items = document.querySelectorAll('.dt-recipe-item');
-
-      filterBtns.forEach(btn => {
-        btn.addEventListener('click', () => {
-          filterBtns.forEach(b => b.classList.remove('active'));
-          btn.classList.add('active');
-
-          const cat = btn.getAttribute('data-category');
-          items.forEach(item => {
-            const match = (cat === 'all' || item.getAttribute('data-category').toLowerCase() === cat.toLowerCase());
-            item.classList.toggle('d-none', !match);
-          });
-        });
-      });
-    });
-  </script>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Recipes — Double Trishul Foods Agra</title>
+  <meta name="description" content="Explore pure vegetarian recipes made with Double Trishul Chakki Atta, Besan, Sooji, Kesari Rawa, Daliya, Poha and Soya Chunks.">
+  <meta name="theme-color" content="#C51F2B">
+  <link rel="icon" type="image/png" href="assets/img/logo/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,500;0,9..40,600;0,9..40,700;0,9..40,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/home-2.css?v=<?php echo $h2_css_ver; ?>">
+  <link rel="stylesheet" href="assets/css/v2-pages.css?v=<?php echo $vp_css_ver; ?>">
+</head>
+<body class="h2-body">
+  <a href="#r2-grid" class="h2-skip-link">Skip to recipes</a>
 
 <?php
-include 'includes/footer.php';
+  $v2_active = 'recipes';
+  include __DIR__ . '/includes/v2-header.php';
 ?>
+
+  <main id="r2-main">
+    <!-- 1. HERO -->
+    <section class="vp-hero" id="r2-hero" aria-labelledby="r2-hero-title">
+      <?php if (is_file(__DIR__ . '/' . ltrim($r2_cfg['hero']['img'], '/'))): ?>
+        <div class="vp-hero-media is-wide is-right" aria-hidden="true">
+          <img src="<?php echo htmlspecialchars($r2_cfg['hero']['img']); ?>"
+               alt="Indian family enjoying pure vegetarian homestyle meals"
+               width="1600" height="900" fetchpriority="high" decoding="async">
+        </div>
+      <?php endif; ?>
+      <div class="vp-hero-wrap h2-hero-edge-wrap">
+        <div class="vp-hero-copy">
+          <span class="h2-eyebrow vp-hero-eyebrow">
+            <i data-lucide="utensils" width="14" height="14" aria-hidden="true"></i>
+            <span><?php echo htmlspecialchars($r2_cfg['hero']['eyebrow']); ?></span>
+          </span>
+          <h1 class="vp-hero-title" id="r2-hero-title">
+            <span><?php echo htmlspecialchars($r2_cfg['hero']['title_1']); ?></span>
+            <span class="is-red"><?php echo htmlspecialchars($r2_cfg['hero']['title_2']); ?></span>
+          </h1>
+          <p class="vp-hero-desc"><?php echo htmlspecialchars($r2_cfg['hero']['desc']); ?></p>
+          <div class="vp-hero-stats">
+            <div class="h2-fact"><span class="h2-fact-val"><?php echo count($recipes); ?></span><span class="h2-fact-label">Recipes</span></div>
+            <div class="h2-fact"><span class="h2-fact-val"><?php echo max(1, count($cat_counts) - 1); ?></span><span class="h2-fact-label">Categories</span></div>
+            <div class="h2-fact"><span class="h2-fact-val">Pure Veg</span><span class="h2-fact-label">Home Kitchen</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. FILTERABLE RECIPES GRID -->
+    <section class="vp-sec is-tint" id="r2-grid">
+      <div class="h2-container">
+        <div class="vp-filter-bar" role="group" aria-label="Filter recipes by category" data-vp-filter-group="recipes">
+          <?php foreach ($cat_counts as $c_label => $c_num):
+            $c_key = ($c_label === 'All') ? 'all' : strtolower(preg_replace('/[^a-z0-9]+/i', '-', $c_label));
+          ?>
+            <button type="button"
+                    class="vp-pill<?php echo $c_key === 'all' ? ' is-active' : ''; ?>"
+                    data-vp-cat="<?php echo htmlspecialchars($c_key); ?>"
+                    aria-pressed="<?php echo $c_key === 'all' ? 'true' : 'false'; ?>">
+              <span><?php echo htmlspecialchars($c_label === 'All' ? 'All Recipes' : $c_label); ?></span>
+              <span class="vp-pill-num"><?php echo (int)$c_num; ?></span>
+            </button>
+          <?php endforeach; ?>
+        </div>
+
+        <div class="vp-grid-3">
+          <?php foreach ($recipes as $rc):
+            $c_label = trim((string)($rc['category'] ?? 'Kitchen')) ?: 'Kitchen';
+            $c_key = strtolower(preg_replace('/[^a-z0-9]+/i', '-', $c_label));
+            $href = !empty($rc['slug']) ? $rc['slug'] : 'recipes';
+            $img = trim((string)($rc['image_url'] ?? ''));
+            $time_lbl = trim((string)($rc['prep_time'] ?? ''));
+            if ($time_lbl === '') $time_lbl = trim((string)($rc['cook_time'] ?? '15 Mins'));
+          ?>
+            <article class="vp-recipe-card" data-vp-item="recipes" data-cat="<?php echo htmlspecialchars($c_key); ?>">
+              <a href="<?php echo htmlspecialchars($href); ?>" class="vp-recipe-media" aria-label="View recipe <?php echo htmlspecialchars($rc['title']); ?>">
+                <?php if ($img !== '' && is_file(__DIR__ . '/' . ltrim($img, '/'))): ?>
+                  <img src="<?php echo htmlspecialchars($img); ?>" alt="<?php echo htmlspecialchars($rc['title']); ?>" width="600" height="450" loading="lazy" decoding="async">
+                <?php endif; ?>
+                <?php if ($time_lbl !== ''): ?>
+                  <span class="vp-recipe-time">
+                    <i data-lucide="clock" width="12" height="12" aria-hidden="true"></i>
+                    <span><?php echo htmlspecialchars($time_lbl); ?></span>
+                  </span>
+                <?php endif; ?>
+              </a>
+              <div class="vp-recipe-body">
+                <span class="vp-recipe-cat"><?php echo htmlspecialchars($c_label); ?></span>
+                <h2 class="vp-recipe-title">
+                  <a href="<?php echo htmlspecialchars($href); ?>"><?php echo htmlspecialchars($rc['title']); ?></a>
+                </h2>
+                <a href="<?php echo htmlspecialchars($href); ?>" class="vp-recipe-foot">
+                  <span>View Full Recipe</span>
+                  <i data-lucide="arrow-right" width="15" height="15" aria-hidden="true"></i>
+                </a>
+              </div>
+            </article>
+          <?php endforeach; ?>
+        </div>
+
+        <div class="vp-empty" data-vp-empty="recipes">
+          <p style="margin:0; color:var(--h2-ink-soft);">No recipes found in this category.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. CTA -->
+    <section class="vp-cta-wrap" aria-label="Products Call to Action">
+      <div class="h2-container">
+        <div class="h2-cta-strip">
+          <div class="h2-sec-bg is-cta" aria-hidden="true">
+            <img src="uploads/cms/h2-bg-cta.jpg" alt="" width="1376" height="768" loading="lazy">
+          </div>
+          <div class="h2-cta-copy">
+            <span class="h2-eyebrow is-on-red">Made With Double Trishul</span>
+            <h3 class="h2-cta-title"><?php echo htmlspecialchars($r2_cfg['cta']['title']); ?></h3>
+            <p class="h2-cta-sub"><?php echo htmlspecialchars($r2_cfg['cta']['sub']); ?></p>
+          </div>
+          <div class="h2-cta-actions">
+            <a href="products" class="h2-btn h2-btn-white"><span>Explore Products</span><i data-lucide="arrow-right" class="is-arrow" aria-hidden="true"></i></a>
+            <a href="contact" class="h2-btn h2-btn-white-outline"><span>Enquire Now</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+<?php include __DIR__ . '/includes/v2-footer.php'; ?>
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
+  <script src="assets/js/v2-pages.js?v=<?php echo $vp_js_ver; ?>" defer></script>
+</body>
+</html>

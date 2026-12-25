@@ -46,11 +46,12 @@ if (!isset($extra_scripts)) {
         <div class="col-lg-2 col-md-6 col-6">
           <div class="dt-footer-heading">Pure Staples Range</div>
           <ul class="dt-footer-links">
-            <li><a href="products">Chakki Fresh Atta</a></li>
-            <li><a href="products">MP Sharbati Atta</a></li>
-            <li><a href="products">Pure Chana Besan</a></li>
-            <li><a href="products">Unpolished Arhar Dal</a></li>
-            <li><a href="products">Yellow Moong Dal</a></li>
+            <li><a href="products?range=normal#catalog">Standard Range</a></li>
+            <li><a href="products?range=premium#catalog">Premium Range</a></li>
+            <li><a href="products?category=atta#catalog">Atta &amp; Chakki Flours</a></li>
+            <li><a href="products?category=besan#catalog">Chana Besan</a></li>
+            <li><a href="products?category=sooji_rawa#catalog">Sooji, Rawa &amp; Daliya</a></li>
+            <li><a href="products?category=pasta_vermicelli#catalog">Pasta &amp; Vermicelli</a></li>
             <li><a href="daliya">Whole Wheat Daliya</a></li>
             <li><a href="premium-kesari-rawa">Premium Kesari Rawa</a></li>
           </ul>
@@ -63,9 +64,10 @@ if (!isset($extra_scripts)) {
             <li><a href="./">Home</a></li>
             <li><a href="products">Products</a></li>
             <li><a href="about-us">About Us</a></li>
-            <li><a href="recipes">Chef Recipes</a></li>
-            <li><a href="gallery">Photo Gallery</a></li>
-            <li><a href="contact">Contact & Units</a></li>
+            <li><a href="recipes">Recipes</a></li>
+            <li><a href="food-quality">Food Quality</a></li>
+            <li><a href="gallery">Gallery</a></li>
+            <li><a href="contact">Contact Us</a></li>
           </ul>
         </div>
 
@@ -129,16 +131,16 @@ if (!isset($extra_scripts)) {
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
 
-  <!-- App Modules -->
-  <script src="assets/js/utils.js?v=<?php echo filemtime(__DIR__ . '/../assets/js/utils.js'); ?>"></script>
-  <script src="assets/js/navbar.js?v=<?php echo filemtime(__DIR__ . '/../assets/js/navbar.js'); ?>"></script>
-  <script src="assets/js/hero-slider.js"></script>
-  <script src="assets/js/animations.js?v=<?php echo filemtime(__DIR__ . '/../assets/js/animations.js'); ?>"></script>
-  <script src="assets/js/counter.js"></script>
-  <script src="assets/js/products.js?v=<?php echo filemtime(__DIR__ . '/../assets/js/products.js'); ?>"></script>
-  <script src="assets/js/recipes.js"></script>
-  <script src="assets/js/contact.js"></script>
-  <script src="assets/js/main.js?v=<?php echo filemtime(__DIR__ . '/../assets/js/main.js'); ?>"></script>
+  <!-- App Modules (v1 separated into dt v1/assets/js/) -->
+  <script src="dt%20v1/assets/js/utils.js?v=<?php echo filemtime(__DIR__ . '/../dt v1/assets/js/utils.js'); ?>"></script>
+  <script src="dt%20v1/assets/js/navbar.js?v=<?php echo filemtime(__DIR__ . '/../dt v1/assets/js/navbar.js'); ?>"></script>
+  <script src="dt%20v1/assets/js/hero-slider.js"></script>
+  <script src="dt%20v1/assets/js/animations.js?v=<?php echo filemtime(__DIR__ . '/../dt v1/assets/js/animations.js'); ?>"></script>
+  <script src="dt%20v1/assets/js/counter.js"></script>
+  <script src="dt%20v1/assets/js/products.js?v=<?php echo filemtime(__DIR__ . '/../dt v1/assets/js/products.js'); ?>"></script>
+  <script src="dt%20v1/assets/js/recipes.js"></script>
+  <script src="dt%20v1/assets/js/contact.js"></script>
+  <script src="dt%20v1/assets/js/main.js?v=<?php echo filemtime(__DIR__ . '/../dt v1/assets/js/main.js'); ?>"></script>
   <?php echo $extra_scripts; ?>
 </body>
 </html>

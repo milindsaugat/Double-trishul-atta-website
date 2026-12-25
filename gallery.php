@@ -1,247 +1,245 @@
 <?php
+/**
+ * 🔱 DOUBLE TRISHUL FOODS — GALLERY PAGE 2 (Red & White Edition)
+ * Pulls live `gallery_items` from site_settings (managed via gallery-cms.php)
+ * with curated real local Agra facility/QC/kitchen/range fallback when empty.
+ */
 require_once __DIR__ . '/includes/db.php';
 
-// 1. Fetch Gallery Hero
-$gal_hero_setting = db_fetch_one("SELECT setting_value FROM `site_settings` WHERE `setting_key` = 'gallery_sec_hero'");
-$gal_hero = !empty($gal_hero_setting['setting_value']) ? json_decode($gal_hero_setting['setting_value'], true) : [
-    'title_1' => 'PHOTO & EVENT',
-    'title_2' => 'GALLERY.',
-    'bg_image' => 'https://images.unsplash.com/photo-1500937386664-56d1dfef3854?q=80&w=2070&auto=format&fit=crop'
+$g2_cfg = [
+    'hero' => [
+        'eyebrow' => 'Photos & Facilities · Agra',
+        'title_1' => 'Inside Our World',
+        'title_2' => 'In Pictures.',
+        'desc'    => 'A look at our Agra facilities, quality checks, everyday Indian kitchen moments and Double Trishul product ranges.',
+        'img'     => 'uploads/cms/a2-overview-facility.jpg',
+    ],
+    'cta' => [
+        'title' => 'Want to visit our Agra office or enquire?',
+        'sub'   => 'Get in touch with our Rambagh head office or Kuberpur manufacturing unit.',
+    ],
 ];
 
-// 2. Fetch Gallery Items
-$gal_items_setting = db_fetch_one("SELECT setting_value FROM `site_settings` WHERE `setting_key` = 'gallery_items'");
-$gal_items = !empty($gal_items_setting['setting_value']) ? json_decode($gal_items_setting['setting_value'], true) : [];
-$total_items = count($gal_items);
+$site_contact = get_site_contact();
+$gal_items = [];
 
-$page_title = "Photo & Event Gallery — Double Trishul Foods | Agra";
-$page_desc = "Explore Double Trishul Foods photo & event gallery: stone chakki milling facility, MP wheat farms, Sortex quality labs, farmer meets, and authentic product moments.";
-$page_keywords = "";
-include 'includes/header.php';
-include 'includes/navbar.php';
-?>
-
-<style>
-  .dt-gallery-card {
-    transition: all 0.4s ease;
-  }
-  .dt-gallery-card:hover {
-    transform: translateY(-8px);
-    box-shadow: 0 20px 40px rgba(0,0,0,0.3) !important;
-  }
-  .dt-gallery-card:hover .dt-gallery-img { 
-    transform: scale(1.08); 
-    opacity: 1 !important; 
-  }
-  .dt-gallery-card:hover .hover-zoom-icon { 
-    opacity: 1 !important; 
-    transform: translate(-50%, -50%) scale(1.1) !important; 
-  }
-  .dt-gallery-card:hover .dt-gallery-overlay { 
-    background: linear-gradient(to top, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.4) 100%) !important;
-  }
-</style>
-<main>
-    <!-- ========================================================================
-         HERO SECTION (Matching Global Standard & Home Page Opacity)
-         ======================================================================== -->
-    <section class="hero-section" id="page-hero">
-      <div class="hero-slide dt-page-hero-slide">
-        <div class="hero-bg" style="background-image: url('<?php echo htmlspecialchars($gal_hero['bg_image'] ?? 'https://images.unsplash.com/photo-1500937386664-56d1dfef3854?q=80&w=2070&auto=format&fit=crop'); ?>');"></div>
-        <?php 
-          $gal_title_1 = $gal_hero['title_1'] ?? "PHOTO & EVENT";
-          $gal_title_2 = $gal_hero['title_2'] ?? "GALLERY.";
-          if (!empty(trim($gal_title_1)) || !empty(trim($gal_title_2))): 
-        ?>
-        <div class="hero-overlay"></div>
-        <div class="dt-container" style="width: 100%;">
-          <div class="hero-content" style="max-width: 680px;" data-aos="fade-up">
-            <div class="mb-2">
-              <span class="dt-section-eyebrow is-gold mb-0 d-inline-flex align-items-center gap-1">
-                <i class="ri-camera-lens-fill"></i> <?php echo htmlspecialchars($gal_hero['eyebrow'] ?? 'Photo & Event Moments'); ?>
-              </span>
-            </div>
-            <div class="dt-hindi-tagline mb-2"><?php echo htmlspecialchars($gal_hero['tagline'] ?? 'हमारी मिलिंग विरासत, खेत एवं शुद्ध उत्पाद'); ?></div>
-            <h1 class="dt-section-title fs-1 mb-3">
-              <span><?php echo htmlspecialchars($gal_title_1); ?></span> <br><span class="text-red"><?php echo htmlspecialchars($gal_title_2); ?></span>
-            </h1>
-            <p class="hero-desc mb-4">
-              <?php echo htmlspecialchars($gal_hero['desc'] ?? 'Moments capturing our Agra milling facilities, MP farm harvests, dealer meets, and pure kitchen staples.'); ?>
-            </p>
-            <div>
-              <a href="#gallery-grid" class="dt-btn dt-btn-primary dt-btn-shimmer">
-                <span>View All Photos</span>
-                <i class="ri-arrow-down-line"></i>
-              </a>
-            </div>
-          </div>
-        </div>
-        <?php endif; ?>
-      </div>
-    </section>
-
-    <!-- ========================================================================
-         MINIMALIST GALLERY: CATEGORY TABS + CARDS (DYNAMIC CMS SYNCED)
-         ======================================================================== -->
-    <section class="section-py bg-canvas" id="gallery-grid">
-      <div class="dt-container">
-        
-        <!-- Category Filter Tabs -->
-        <div class="text-center mb-5" data-aos="fade-up">
-          <div class="d-flex justify-content-center gap-2 flex-wrap">
-            <button class="dt-ecommerce-pill active gallery-filter-btn" data-category="all">
-              <i class="ri-apps-2-line me-1"></i> All Photos
-            </button>
-            <button class="dt-ecommerce-pill gallery-filter-btn" data-category="facility">
-              <i class="ti ti-building-factory-2 me-1"></i> Milling Facilities
-            </button>
-            <button class="dt-ecommerce-pill gallery-filter-btn" data-category="farms">
-              <i class="ti ti-wheat me-1"></i> MP Farm Fields
-            </button>
-            <button class="dt-ecommerce-pill gallery-filter-btn" data-category="events">
-              <i class="ti ti-calendar-event me-1"></i> Events & Meets
-            </button>
-            <button class="dt-ecommerce-pill gallery-filter-btn" data-category="products">
-              <i class="ti ti-package me-1"></i> Products Range
-            </button>
-          </div>
-        </div>
-
-        <!-- Clean Cards in 3-Column Grid -->
-        <div class="row g-4 justify-content-center" id="galleryContainer">
-          
-          <?php if (empty($gal_items)): ?>
-            <div class="col-12 text-center text-muted py-5">
-              <i class="ri-image-2-line fs-1 mb-2 d-block text-secondary"></i>
-              <p>No gallery images uploaded yet. Admin can add them via Gallery CMS.</p>
-            </div>
-          <?php else: ?>
-            <?php 
-              $cat_labels = [
-                  'facility' => 'Milling Facilities',
-                  'farms' => 'MP Farm Fields',
-                  'events' => 'Events & Meets',
-                  'products' => 'Products Range'
-              ];
-              foreach ($gal_items as $index => $item): 
-              $delay = ($index % 3) * 50;
-              $cat_key = $item['category'] ?? 'all';
-              $cat_name = $cat_labels[$cat_key] ?? 'Gallery';
-            ?>
-            <div class="col-lg-4 col-md-6 gallery-item" data-category="<?php echo htmlspecialchars($cat_key); ?>" data-aos="fade-up" data-aos-delay="<?php echo $delay; ?>">
-              <article class="dt-gallery-card h-100 overflow-hidden position-relative rounded-4 shadow" style="cursor: pointer; aspect-ratio: 3/4; background: #111;" onclick="openLightbox('<?php echo htmlspecialchars($item['image'] ?? ''); ?>')">
-                <?php if (!empty($item['image'])): ?>
-                  <img src="<?php echo htmlspecialchars($item['image']); ?>" alt="Gallery Image" class="w-100 h-100 object-fit-cover dt-gallery-img" style="transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1); opacity: 0.85;">
-                <?php else: ?>
-                  <div class="w-100 h-100 d-flex align-items-center justify-content-center bg-dark text-white-50"><i class="ti ti-camera fs-1"></i></div>
-                <?php endif; ?>
-                
-                <div class="position-absolute bottom-0 start-0 w-100 p-4 p-md-4 dt-gallery-overlay d-flex flex-column justify-content-end" style="background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0) 100%); height: 65%; transition: 0.4s ease; z-index: 2;">
-                  <div class="fw-bold text-uppercase mb-2" style="font-size: 0.75rem; letter-spacing: 1px; color: var(--dt-gold); text-shadow: 0 2px 4px rgba(0,0,0,0.8);"><?php echo htmlspecialchars($cat_name); ?></div>
-                  <h3 class="text-white fs-5 mb-0" style="text-shadow: 0 2px 6px rgba(0,0,0,0.8); line-height: 1.3;"><?php echo htmlspecialchars($item['title'] ?? ''); ?></h3>
-                </div>
-                
-                <div class="position-absolute top-50 start-50 translate-middle opacity-0 hover-zoom-icon" style="transition: 0.3s cubic-bezier(0.16, 1, 0.3, 1); z-index: 5; transform: translate(-50%, -50%) scale(0.8);">
-                  <i class="ri-zoom-in-line text-white" style="font-size: 3rem; filter: drop-shadow(0 4px 12px rgba(0,0,0,0.6));"></i>
-                </div>
-              </article>
-            </div>
-            <?php endforeach; ?>
-          <?php endif; ?>
-          
-        </div>
-
-      </div>
-    </section>
-
-    <!-- Lightbox Modal -->
-    <div class="modal fade" id="galleryLightbox" tabindex="-1" aria-hidden="true">
-      <div class="modal-dialog modal-dialog-centered modal-fullscreen">
-        <div class="modal-content bg-transparent border-0" style="background: rgba(10, 8, 7, 0.98) !important; backdrop-filter: blur(15px);">
-          
-          <!-- BIG VISIBLE CROSS BUTTON -->
-          <button type="button" class="btn position-absolute top-0 end-0 m-3 m-md-4 rounded-circle d-flex align-items-center justify-content-center shadow-lg lightbox-btn" data-bs-dismiss="modal" style="width: 56px; height: 56px; background: rgba(255,255,255,0.15); color: #fff; border: 1px solid rgba(255,255,255,0.3); z-index: 1070; backdrop-filter: blur(4px); transition: 0.3s;">
-            <i class="ri-close-large-line fs-3"></i>
-          </button>
-          
-          <div class="modal-body d-flex flex-column align-items-center justify-content-center p-0 position-relative h-100">
-            <!-- Slider Controls (Fixed to absolute left/right edges) -->
-            <button onclick="prevLightbox()" class="btn position-absolute top-50 start-0 translate-middle-y ms-3 ms-md-5 rounded-circle d-flex align-items-center justify-content-center shadow lightbox-btn" style="width: 56px; height: 56px; background: rgba(255,255,255,0.15); color: #fff; border: 1px solid rgba(255,255,255,0.3); z-index: 1060; backdrop-filter: blur(4px); transition: 0.3s;">
-              <i class="ri-arrow-left-s-line fs-2"></i>
-            </button>
-            <button onclick="nextLightbox()" class="btn position-absolute top-50 end-0 translate-middle-y me-3 me-md-5 rounded-circle d-flex align-items-center justify-content-center shadow lightbox-btn" style="width: 56px; height: 56px; background: rgba(255,255,255,0.15); color: #fff; border: 1px solid rgba(255,255,255,0.3); z-index: 1060; backdrop-filter: blur(4px); transition: 0.3s;">
-              <i class="ri-arrow-right-s-line fs-2"></i>
-            </button>
-            
-            <img id="lightboxImg" src="" alt="Gallery Preview" class="img-fluid rounded shadow-lg" style="max-height: 80vh; max-width: 90vw; object-fit: contain;">
-            
-            <div class="text-center mt-4 px-4">
-              <h4 id="lightboxTitle" class="text-white mb-0 fw-bold" style="letter-spacing: 0.5px; text-shadow: 0 2px 8px rgba(0,0,0,0.8);"></h4>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-    <style>
-      .lightbox-btn:hover { background: rgba(255,255,255,0.3) !important; color: #fff !important; }
-      body.modal-open { padding-right: 0 !important; overflow: hidden !important; }
-      #galleryLightbox { overflow: hidden !important; }
-      #galleryLightbox .modal-body { overflow: hidden !important; }
-    </style>
-
-    <script>
-      const galleryData = [
-        <?php foreach($gal_items as $item): if(!empty($item['image'])): ?>
-        { img: '<?php echo htmlspecialchars($item['image']); ?>', title: '<?php echo htmlspecialchars(addslashes($item['title'] ?? '')); ?>' },
-        <?php endif; endforeach; ?>
-      ];
-      
-      let currentLightboxIndex = 0;
-      let lightboxModal = null;
-
-      function openLightbox(imgUrl) {
-        if (!imgUrl || galleryData.length === 0) return;
-        const idx = galleryData.findIndex(item => item.img === imgUrl);
-        if (idx === -1) return;
-        currentLightboxIndex = idx;
-        
-        updateLightbox();
-        
-        if (!lightboxModal) {
-          lightboxModal = new bootstrap.Modal(document.getElementById('galleryLightbox'));
+if (is_db_connected()) {
+    $row_cfg = db_fetch_one("SELECT `setting_value` FROM `site_settings` WHERE `setting_key` = 'gallery2_config'");
+    if (!empty($row_cfg['setting_value'])) {
+        $dec = json_decode($row_cfg['setting_value'], true);
+        if (is_array($dec)) {
+            foreach (['hero', 'cta'] as $k) {
+                if (!empty($dec[$k]) && is_array($dec[$k])) $g2_cfg[$k] = array_replace_recursive($g2_cfg[$k], $dec[$k]);
+            }
         }
-        lightboxModal.show();
-      }
+    }
 
-      function updateLightbox() {
-        const data = galleryData[currentLightboxIndex];
-        document.getElementById('lightboxImg').src = data.img;
-        document.getElementById('lightboxTitle').textContent = data.title;
-      }
+    $row_items = db_fetch_one("SELECT `setting_value` FROM `site_settings` WHERE `setting_key` = 'gallery_items'");
+    if (!empty($row_items['setting_value'])) {
+        $dec_items = json_decode($row_items['setting_value'], true);
+        if (is_array($dec_items)) {
+            foreach ($dec_items as $di) {
+                $im = trim((string)($di['image'] ?? ''));
+                if ($im !== '') {
+                    $gal_items[] = [
+                        'title'    => trim((string)($di['title'] ?? 'Double Trishul Foods')),
+                        'category' => strtolower(trim((string)($di['category'] ?? 'facility'))),
+                        'image'    => $im,
+                    ];
+                }
+            }
+        }
+    }
+}
 
-      function nextLightbox() {
-        if (galleryData.length === 0) return;
-        currentLightboxIndex = (currentLightboxIndex + 1) % galleryData.length;
-        updateLightbox();
-      }
+// Curated verified local fallback (zero external URLs, zero missing files)
+if (empty($gal_items)) {
+    $gal_items = [
+        ['category' => 'facility', 'title' => 'Production Supervisors — Agra Facility',        'image' => 'uploads/cms/a2-overview-facility.jpg'],
+        ['category' => 'facility', 'title' => 'Double Trishul Plant Team — Rambagh & Kuberpur', 'image' => 'uploads/cms/h2-hero-brand-plant.jpg'],
+        ['category' => 'quality',  'title' => 'Clean Raw Material & Grain Inspection',          'image' => 'uploads/cms/a2-quality-sourcing.jpg'],
+        ['category' => 'quality',  'title' => 'Quality Control & Moisture Check Desk',          'image' => 'uploads/cms/a2-social-qc-lab.jpg'],
+        ['category' => 'kitchen',  'title' => 'Soft Daily Rotis & Fresh Dough',                 'image' => 'uploads/cms/h2-craft-roti-dough.jpg'],
+        ['category' => 'kitchen',  'title' => 'Everyday Indian Family Kitchen Moments',         'image' => 'uploads/cms/a2-social-family.jpg'],
+        ['category' => 'kitchen',  'title' => 'Homestyle Meals Across Generations',             'image' => 'uploads/cms/h2-hero-family-spread.jpg'],
+        ['category' => 'kitchen',  'title' => 'Warm Thali & Everyday Kitchen Staples',          'image' => 'uploads/cms/comm-family-trust.jpg'],
+        ['category' => 'products', 'title' => 'Complete Double Trishul Range Lineup',           'image' => 'uploads/cms/h2-craft-range-packs.jpg'],
+        ['category' => 'products', 'title' => 'Standard Range — Everyday Flour & Poha',         'image' => 'uploads/cms/p2-hero-standard.jpg'],
+        ['category' => 'products', 'title' => 'Premium Range — Pasta, Soya & Pulses',           'image' => 'uploads/cms/p2-hero-premium.jpg'],
+        ['category' => 'partners', 'title' => 'Distributor & Retail Partner Relationships',     'image' => 'uploads/cms/a2-social-partners.jpg'],
+    ];
+}
 
-      function prevLightbox() {
-        if (galleryData.length === 0) return;
-        currentLightboxIndex = (currentLightboxIndex - 1 + galleryData.length) % galleryData.length;
-        updateLightbox();
-      }
-    </script>
+$cat_labels = [
+    'facility' => 'Facilities',
+    'quality'  => 'Quality & Sourcing',
+    'kitchen'  => 'Kitchen Moments',
+    'products' => 'Product Ranges',
+    'partners' => 'Partners',
+    'farms'    => 'Sourcing',
+    'events'   => 'Events',
+];
 
-    <!-- ========================================================================
-         MASTER UNIVERSAL ORDER CTA BANNER (Synchronized Globally)
-         ======================================================================== -->
-    <?php include 'includes/cta-banner.php'; ?>
-  </main>
+$cat_counts = ['all' => count($gal_items)];
+foreach ($gal_items as $gi) {
+    $ck = $gi['category'] ?: 'facility';
+    $cat_counts[$ck] = ($cat_counts[$ck] ?? 0) + 1;
+}
 
-  <!-- ========================================================================
-       GLOBAL MASTER FOOTER (Consistent Across All 11 Pages)
-       ======================================================================== -->
+$h2_css_ver = is_file(__DIR__ . '/assets/css/home-2.css')   ? filemtime(__DIR__ . '/assets/css/home-2.css')   : time();
+$vp_css_ver = is_file(__DIR__ . '/assets/css/v2-pages.css') ? filemtime(__DIR__ . '/assets/css/v2-pages.css') : time();
+$vp_js_ver  = is_file(__DIR__ . '/assets/js/v2-pages.js')   ? filemtime(__DIR__ . '/assets/js/v2-pages.js')   : time();
+?>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gallery — Double Trishul Foods Agra</title>
+  <meta name="description" content="Explore photos of Double Trishul Foods Agra facilities, quality checks, everyday Indian kitchen moments and both product ranges.">
+  <meta name="theme-color" content="#C51F2B">
+  <link rel="icon" type="image/png" href="assets/img/logo/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,500;0,9..40,600;0,9..40,700;0,9..40,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/home-2.css?v=<?php echo $h2_css_ver; ?>">
+  <link rel="stylesheet" href="assets/css/v2-pages.css?v=<?php echo $vp_css_ver; ?>">
+</head>
+<body class="h2-body">
+  <a href="#g2-grid" class="h2-skip-link">Skip to gallery photos</a>
 
 <?php
-include 'includes/footer.php';
+  $v2_active = 'gallery';
+  include __DIR__ . '/includes/v2-header.php';
 ?>
+
+  <main id="g2-main">
+    <!-- 1. HERO -->
+    <section class="vp-hero is-tall" id="g2-hero" aria-labelledby="g2-hero-title">
+      <?php if (is_file(__DIR__ . '/' . ltrim($g2_cfg['hero']['img'], '/'))): ?>
+        <div class="vp-hero-media is-facility" aria-hidden="true">
+          <img src="<?php echo htmlspecialchars($g2_cfg['hero']['img']); ?>"
+               alt="Double Trishul Foods Agra production facility"
+               width="1200" height="800" fetchpriority="high" decoding="async">
+        </div>
+      <?php endif; ?>
+      <div class="vp-hero-wrap h2-hero-edge-wrap">
+        <div class="vp-hero-copy">
+          <span class="h2-eyebrow vp-hero-eyebrow">
+            <i data-lucide="images" width="14" height="14" aria-hidden="true"></i>
+            <span><?php echo htmlspecialchars($g2_cfg['hero']['eyebrow']); ?></span>
+          </span>
+          <h1 class="vp-hero-title" id="g2-hero-title">
+            <span><?php echo htmlspecialchars($g2_cfg['hero']['title_1']); ?></span>
+            <span class="is-red"><?php echo htmlspecialchars($g2_cfg['hero']['title_2']); ?></span>
+          </h1>
+          <p class="vp-hero-desc"><?php echo htmlspecialchars($g2_cfg['hero']['desc']); ?></p>
+          <div class="vp-hero-stats">
+            <div class="h2-fact"><span class="h2-fact-val"><?php echo count($gal_items); ?></span><span class="h2-fact-label">Photos</span></div>
+            <div class="h2-fact"><span class="h2-fact-val"><?php echo max(1, count($cat_counts) - 1); ?></span><span class="h2-fact-label">Albums</span></div>
+            <div class="h2-fact"><span class="h2-fact-val">Agra</span><span class="h2-fact-label">Rambagh &amp; Kuberpur</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. FILTERABLE GALLERY + NATIVE <dialog> LIGHTBOX -->
+    <section class="vp-sec is-tint" id="g2-grid">
+      <div class="h2-container">
+        <div class="vp-filter-bar" role="group" aria-label="Filter gallery photos" data-vp-filter-group="gallery">
+          <?php foreach ($cat_counts as $ck => $cnum):
+            $lbl = ($ck === 'all') ? 'All Photos' : ($cat_labels[$ck] ?? ucfirst($ck));
+          ?>
+            <button type="button"
+                    class="vp-pill<?php echo $ck === 'all' ? ' is-active' : ''; ?>"
+                    data-vp-cat="<?php echo htmlspecialchars($ck); ?>"
+                    aria-pressed="<?php echo $ck === 'all' ? 'true' : 'false'; ?>">
+              <span><?php echo htmlspecialchars($lbl); ?></span>
+              <span class="vp-pill-num"><?php echo (int)$cnum; ?></span>
+            </button>
+          <?php endforeach; ?>
+        </div>
+
+        <div class="vp-gal-grid">
+          <?php foreach ($gal_items as $gi):
+            $ck = $gi['category'] ?: 'facility';
+            $lbl = $cat_labels[$ck] ?? ucfirst($ck);
+            $img = $gi['image'];
+            $title = $gi['title'];
+            if (!preg_match('/^https?:\/\//', $img) && !is_file(__DIR__ . '/' . ltrim($img, '/'))) continue;
+          ?>
+            <button type="button"
+                    class="vp-gal-item"
+                    data-vp-item="gallery"
+                    data-cat="<?php echo htmlspecialchars($ck); ?>"
+                    data-img="<?php echo htmlspecialchars($img); ?>"
+                    data-title="<?php echo htmlspecialchars($title); ?>"
+                    aria-label="Preview <?php echo htmlspecialchars($title); ?>">
+              <span class="vp-gal-media">
+                <img src="<?php echo htmlspecialchars($img); ?>" alt="<?php echo htmlspecialchars($title); ?>" width="800" height="600" loading="lazy" decoding="async">
+                <span class="vp-gal-zoom" aria-hidden="true"><i data-lucide="zoom-in" width="17" height="17"></i></span>
+              </span>
+              <span class="vp-gal-cap">
+                <span class="vp-gal-cat"><?php echo htmlspecialchars($lbl); ?></span>
+                <span class="vp-gal-title"><?php echo htmlspecialchars($title); ?></span>
+              </span>
+            </button>
+          <?php endforeach; ?>
+        </div>
+
+        <div class="vp-empty" data-vp-empty="gallery">
+          <p style="margin:0; color:var(--h2-ink-soft);">No photos found in this category.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. CTA -->
+    <section class="vp-cta-wrap" aria-label="Visit or Contact">
+      <div class="h2-container">
+        <div class="h2-cta-strip">
+          <div class="h2-sec-bg is-cta" aria-hidden="true">
+            <img src="uploads/cms/h2-bg-cta.jpg" alt="" width="1376" height="768" loading="lazy">
+          </div>
+          <div class="h2-cta-copy">
+            <span class="h2-eyebrow is-on-red">Double Trishul Foods · Agra</span>
+            <h3 class="h2-cta-title"><?php echo htmlspecialchars($g2_cfg['cta']['title']); ?></h3>
+            <p class="h2-cta-sub"><?php echo htmlspecialchars($g2_cfg['cta']['sub']); ?></p>
+          </div>
+          <div class="h2-cta-actions">
+            <a href="contact" class="h2-btn h2-btn-white"><span>Contact Us</span><i data-lucide="arrow-right" class="is-arrow" aria-hidden="true"></i></a>
+            <a href="products" class="h2-btn h2-btn-white-outline"><span>View Products</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Native <dialog> Lightbox -->
+  <dialog class="vp-lightbox" id="vpLightbox" aria-label="Photo Preview">
+    <div class="vp-lb-inner">
+      <button type="button" class="vp-lb-close" id="vpLbClose" aria-label="Close preview">
+        <i data-lucide="x" width="22" height="22" aria-hidden="true"></i>
+      </button>
+      <div class="vp-lb-frame">
+        <img id="vpLbImg" src="" alt="">
+      </div>
+      <div class="vp-lb-bar">
+        <button type="button" class="vp-lb-nav" id="vpLbPrev" aria-label="Previous photo">
+          <i data-lucide="chevron-left" width="22" height="22" aria-hidden="true"></i>
+        </button>
+        <div class="vp-lb-meta">
+          <p class="vp-lb-title" id="vpLbTitle"></p>
+          <span class="vp-lb-count" id="vpLbCount"></span>
+        </div>
+        <button type="button" class="vp-lb-nav" id="vpLbNext" aria-label="Next photo">
+          <i data-lucide="chevron-right" width="22" height="22" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+  </dialog>
+
+<?php include __DIR__ . '/includes/v2-footer.php'; ?>
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
+  <script src="assets/js/v2-pages.js?v=<?php echo $vp_js_ver; ?>" defer></script>
+</body>
+</html>

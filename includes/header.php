@@ -63,13 +63,13 @@ $stop_transparent = min(100, $stop_mid + 20); // Fully transparent 20% after mid
   <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
 
-  <!-- Custom Design System CSS -->
-  <link rel="stylesheet" href="assets/css/variables.css?v=<?php echo time(); ?>">
-  <link rel="stylesheet" href="assets/css/base.css?v=<?php echo time(); ?>">
-  <link rel="stylesheet" href="assets/css/components.css?v=<?php echo time(); ?>">
-  <link rel="stylesheet" href="assets/css/layout.css?v=<?php echo time(); ?>">
-  <link rel="stylesheet" href="assets/css/animations.css?v=<?php echo time(); ?>">
-  <link rel="stylesheet" href="assets/css/responsive.css?v=<?php echo time(); ?>">
+  <!-- Custom Design System CSS (v1 separated into dt v1/assets/css/) -->
+  <link rel="stylesheet" href="dt%20v1/assets/css/variables.css?v=<?php echo time(); ?>">
+  <link rel="stylesheet" href="dt%20v1/assets/css/base.css?v=<?php echo time(); ?>">
+  <link rel="stylesheet" href="dt%20v1/assets/css/components.css?v=<?php echo time(); ?>">
+  <link rel="stylesheet" href="dt%20v1/assets/css/layout.css?v=<?php echo time(); ?>">
+  <link rel="stylesheet" href="dt%20v1/assets/css/animations.css?v=<?php echo time(); ?>">
+  <link rel="stylesheet" href="dt%20v1/assets/css/responsive.css?v=<?php echo time(); ?>">
   <?php echo $extra_css; ?>
 
   <style>

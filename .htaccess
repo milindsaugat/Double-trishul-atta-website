@@ -48,7 +48,30 @@ DirectoryIndex index.php index.html
 
   # --- 2. INTERNAL ROUTING ---
 
-  RewriteRule ^leadership(\.php|\.html)?$ about-us [R=301,L,NC]
+  # Subfolder- & root-safe 301 redirects for legacy -2 and /leadership URLs (preserves %20 in THE_REQUEST)
+  RewriteCond %{THE_REQUEST} ^[A-Z]{3,9}\s+(.*)/leadership(?:\.php|\.html)?[\s?] [NC]
+  RewriteRule ^leadership(\.php|\.html)?$ %1/about-us [R=301,L,NE,NC]
+
+  RewriteCond %{THE_REQUEST} ^[A-Z]{3,9}\s+(.*)/home-2(?:\.php)?[\s?] [NC]
+  RewriteRule ^home-2(\.php)?$ %1/ [R=301,L,NE,NC]
+
+  RewriteCond %{THE_REQUEST} ^[A-Z]{3,9}\s+(.*)/about-2(?:\.php)?[\s?] [NC]
+  RewriteRule ^about-2(\.php)?$ %1/about-us [R=301,L,NE,NC]
+
+  RewriteCond %{THE_REQUEST} ^[A-Z]{3,9}\s+(.*)/products-2(?:\.php)?[\s?] [NC]
+  RewriteRule ^products-2(\.php)?$ %1/products [R=301,L,NE,NC,QSA]
+
+  RewriteCond %{THE_REQUEST} ^[A-Z]{3,9}\s+(.*)/quality-2(?:\.php)?[\s?] [NC]
+  RewriteRule ^quality-2(\.php)?$ %1/food-quality [R=301,L,NE,NC]
+
+  RewriteCond %{THE_REQUEST} ^[A-Z]{3,9}\s+(.*)/recipes-2(?:\.php)?[\s?] [NC]
+  RewriteRule ^recipes-2(\.php)?$ %1/recipes [R=301,L,NE,NC]
+
+  RewriteCond %{THE_REQUEST} ^[A-Z]{3,9}\s+(.*)/gallery-2(?:\.php)?[\s?] [NC]
+  RewriteRule ^gallery-2(\.php)?$ %1/gallery [R=301,L,NE,NC]
+
+  RewriteCond %{THE_REQUEST} ^[A-Z]{3,9}\s+(.*)/contact-2(?:\.php)?[\s?] [NC]
+  RewriteRule ^contact-2(\.php)?$ %1/contact [R=301,L,NE,NC,QSA]
 
   RewriteCond %{REQUEST_FILENAME} !-d
   RewriteCond %{REQUEST_FILENAME}\.php -f

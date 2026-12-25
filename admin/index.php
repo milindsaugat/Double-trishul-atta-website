@@ -78,7 +78,7 @@ include 'includes/sidebar.php';
           <i class="ri-time-line" style="color: var(--dt-red);"></i>
           <span>Loading Agra time...</span>
         </div>
-        <a href="../index.php" target="_blank" class="dt-action-btn">
+        <a href="../" target="_blank" class="dt-action-btn">
           <i class="ri-external-link-line"></i> Live Site
         </a>
         <a href="logout.php" class="dt-action-btn" style="border-color: rgba(239, 68, 68, 0.3); color: #EF4444;" title="Sign out of Admin Session">
