@@ -52,11 +52,9 @@ if (is_db_connected()) {
     }
 }
 
-// Curated verified local fallback (zero external URLs, zero missing files)
+// Empty fallback (Gallery items are managed live via Admin CMS -> gallery_items)
 if (empty($gal_items)) {
-    $gal_items = [
-        ['category' => 'facility', 'title' => 'Production Supervisors — Agra Facility', 'image' => 'uploads/cms/a2-overview-facility.jpg'],
-    ];
+    $gal_items = [];
 }
 
 $cat_labels = [
