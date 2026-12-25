@@ -55,18 +55,7 @@ if (is_db_connected()) {
 // Curated verified local fallback (zero external URLs, zero missing files)
 if (empty($gal_items)) {
     $gal_items = [
-        ['category' => 'facility', 'title' => 'Production Supervisors — Agra Facility',        'image' => 'uploads/cms/a2-overview-facility.jpg'],
-        ['category' => 'facility', 'title' => 'Double Trishul Plant Team — Rambagh & Kuberpur', 'image' => 'uploads/cms/h2-hero-brand-plant.jpg'],
-        ['category' => 'quality',  'title' => 'Clean Raw Material & Grain Inspection',          'image' => 'uploads/cms/a2-quality-sourcing.jpg'],
-        ['category' => 'quality',  'title' => 'Quality Control & Moisture Check Desk',          'image' => 'uploads/cms/a2-social-qc-lab.jpg'],
-        ['category' => 'kitchen',  'title' => 'Soft Daily Rotis & Fresh Dough',                 'image' => 'uploads/cms/h2-craft-roti-dough.jpg'],
-        ['category' => 'kitchen',  'title' => 'Everyday Indian Family Kitchen Moments',         'image' => 'uploads/cms/a2-social-family.jpg'],
-        ['category' => 'kitchen',  'title' => 'Homestyle Meals Across Generations',             'image' => 'uploads/cms/h2-hero-family-spread.jpg'],
-        ['category' => 'kitchen',  'title' => 'Warm Thali & Everyday Kitchen Staples',          'image' => 'uploads/cms/comm-family-trust.jpg'],
-        ['category' => 'products', 'title' => 'Complete Double Trishul Range Lineup',           'image' => 'uploads/cms/h2-craft-range-packs.jpg'],
-        ['category' => 'products', 'title' => 'Standard Range — Everyday Flour & Poha',         'image' => 'uploads/cms/p2-hero-standard.jpg'],
-        ['category' => 'products', 'title' => 'Premium Range — Pasta, Soya & Pulses',           'image' => 'uploads/cms/p2-hero-premium.jpg'],
-        ['category' => 'partners', 'title' => 'Distributor & Retail Partner Relationships',     'image' => 'uploads/cms/a2-social-partners.jpg'],
+        ['category' => 'facility', 'title' => 'Production Supervisors — Agra Facility', 'image' => 'uploads/cms/a2-overview-facility.jpg'],
     ];
 }
 

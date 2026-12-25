@@ -133,7 +133,7 @@ $vp_js_ver  = is_file(__DIR__ . '/assets/js/v2-pages.js')   ? filemtime(__DIR__ 
           <article class="vp-card">
             <span class="vp-icon-box" aria-hidden="true"><i data-lucide="phone" width="22" height="22"></i></span>
             <h2 class="vp-card-title">Direct Call</h2>
-            <p class="vp-card-text"><?php echo htmlspecialchars($site_contact['phone_primary']); ?><?php if (!empty($site_contact['phone_tollfree'])): ?><br>Toll-Free: <?php echo htmlspecialchars($site_contact['phone_tollfree']); ?><?php endif; ?></p>
+            <p class="vp-card-text"><?php if (!empty($site_contact['phone_tollfree']) && $site_contact['phone_primary_clean'] === $site_contact['phone_tollfree_clean']): ?>Toll-Free Helpline<br><strong><?php echo htmlspecialchars($site_contact['phone_tollfree']); ?></strong><?php else: ?><?php echo htmlspecialchars($site_contact['phone_primary']); ?><?php if (!empty($site_contact['phone_tollfree'])): ?><br>Toll-Free: <?php echo htmlspecialchars($site_contact['phone_tollfree']); ?><?php endif; ?><?php endif; ?></p>
             <a href="tel:<?php echo htmlspecialchars($site_contact['phone_primary_clean']); ?>" class="vp-ch-link"><span>Call Now</span><i data-lucide="arrow-right" width="14" height="14" aria-hidden="true"></i></a>
           </article>
 

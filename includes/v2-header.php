@@ -8,8 +8,8 @@ require_once __DIR__ . '/v2-nav-data.php';
 
 $v2_active = $v2_active ?? 'home';
 $v2_contact = $site_contact ?? (function_exists('get_site_contact') ? get_site_contact() : [
-    'phone_primary'       => '+91 93191 43401',
-    'phone_primary_clean' => '+919319143401',
+    'phone_primary'       => '1800 891 6864',
+    'phone_primary_clean' => '18008916864',
 ]);
 
 $v2_ranges = v2_get_nav_ranges();

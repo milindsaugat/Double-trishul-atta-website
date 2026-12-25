@@ -238,21 +238,17 @@ function get_site_contact() {
         $facilities = json_decode($facRow['setting_value'], true);
     }
 
-    // Determine primary phone intelligently across any channel or master config
-    $phone_primary = '+91 93191 43401';
+    // Determine primary phone — Toll-Free helpline default
+    $phone_tollfree = $master['phone_tollfree'] ?? $channels['master_tollfree'] ?? '1800 891 6864';
+    $phone_primary = $phone_tollfree;
     if (!empty($master['phone_primary'])) {
         $phone_primary = $master['phone_primary'];
     } elseif (!empty($channels['master_phone'])) {
         $phone_primary = $channels['master_phone'];
-    } elseif (!empty($channels['c1_phone1']) && $channels['c1_phone1'] !== '+919319143401' && $channels['c1_phone1'] !== '+91 93191 43401') {
-        $phone_primary = $channels['c1_phone1'];
-    } elseif (!empty($channels['c3_phone']) && $channels['c3_phone'] !== '+919319143401' && $channels['c3_phone'] !== '+91 93191 43401') {
-        $phone_primary = $channels['c3_phone'];
     } elseif (!empty($channels['c1_phone1'])) {
         $phone_primary = $channels['c1_phone1'];
     }
 
-    $phone_tollfree = $master['phone_tollfree'] ?? $channels['c1_phone2'] ?? '1800 891 6864';
     $phone_sales = $phone_primary;
     $phone_mfg = $facilities['u2_phone'] ?? '+91 93191 45401';
     
@@ -265,7 +261,7 @@ function get_site_contact() {
     $timings_headoffice = $facilities['u1_timings'] ?? 'Mon – Sun (9:00 AM – 7:00 PM)';
     $timings_mfg = $facilities['u2_timings'] ?? 'Mon – Fri (8:00 AM – 6:00 PM)';
 
-    // Clean normalized phone numbers for tel: URI links (e.g. +919319143401)
+    // Clean normalized phone numbers for tel: URI links (e.g. 18008916864)
     $phone_primary_clean = preg_replace('/[^\d\+]/', '', $phone_primary);
     $phone_tollfree_clean = preg_replace('/[^\d\+]/', '', $phone_tollfree);
     $phone_sales_clean = preg_replace('/[^\d\+]/', '', $phone_sales);
@@ -276,11 +272,11 @@ function get_site_contact() {
 
     $contact = [
         'phone_primary'        => $phone_primary,
-        'phone_primary_clean'  => $phone_primary_clean ?: '+919319143401',
+        'phone_primary_clean'  => $phone_primary_clean ?: '18008916864',
         'phone_tollfree'       => $phone_tollfree,
         'phone_tollfree_clean' => $phone_tollfree_clean ?: '18008916864',
         'phone_sales'          => $phone_sales,
-        'phone_sales_clean'    => $phone_sales_clean ?: '+919319143401',
+        'phone_sales_clean'    => $phone_sales_clean ?: '18008916864',
         'phone_mfg'            => $phone_mfg,
         'phone_mfg_clean'      => $phone_mfg_clean ?: '+919319145401',
         'email_primary'        => $email_primary,
@@ -346,7 +342,7 @@ function get_global_cta() {
         $dec = json_decode($row['setting_value'], true);
         if (is_array($dec)) {
             $cta = array_merge($defaults, $dec);
-            if (empty($cta['phone']) || $cta['phone'] === '+91 93191 43401' || $cta['phone'] === '+919319143401') {
+            if (empty($cta['phone'])) {
                 $cta['phone'] = $defaultPhone;
             }
             if (!isset($cta['trust_items']) || !is_array($cta['trust_items'])) {
@@ -362,7 +358,7 @@ function get_global_cta() {
         $dec = json_decode($homeRow['setting_value'], true);
         if (is_array($dec)) {
             $cta = array_merge($defaults, $dec);
-            if (empty($cta['phone']) || $cta['phone'] === '+91 93191 43401' || $cta['phone'] === '+919319143401') {
+            if (empty($cta['phone'])) {
                 $cta['phone'] = $defaultPhone;
             }
             return $cta;

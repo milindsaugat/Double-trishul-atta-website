@@ -38,11 +38,11 @@ $contact_channels = get_contact_setting('contact_sec_channels', [
     'tagline' => 'Choose your preferred method to get in touch with our team',
     'c1_icon' => 'ri-phone-fill',
     'c1_title' => 'Phone Support',
-    'c1_phone1' => '+919319143401',
-    'c1_phone2' => '18008916864 (Toll-Free)',
+    'c1_phone1' => '1800 891 6864',
+    'c1_phone2' => 'Toll-Free Helpline',
     'c1_badge' => '24/7 Available',
     'c1_btn_text' => 'Call Now',
-    'c1_btn_url' => 'tel:+919319143401',
+    'c1_btn_url' => 'tel:18008916864',
     
     'c2_icon' => 'ri-mail-fill',
     'c2_title' => 'Email Support',
@@ -54,7 +54,7 @@ $contact_channels = get_contact_setting('contact_sec_channels', [
 
     'c3_icon' => 'ri-customer-service-2-fill',
     'c3_title' => 'Fast Inquiry Desk',
-    'c3_phone' => '+91 93191 43401',
+    'c3_phone' => '1800 891 6864',
     'c3_sub' => 'Agra Direct Sales',
     'c3_badge' => 'Priority Support',
     'c3_btn_text' => 'Send Inquiry',
@@ -77,7 +77,7 @@ $contact_facilities = get_contact_setting('contact_sec_facilities', [
     'u1_title' => 'Head Office - Unit 1(A)',
     'u1_badge' => 'Main Branch',
     'u1_address' => '11/39 B, Sitanagar, Rambagh, Agra, Uttar Pradesh 282006',
-    'u1_phone' => '+919319143401',
+    'u1_phone' => '1800 891 6864',
     'u1_timings' => 'Mon-Sun: 9AM - 7PM',
     'u1_map_url' => 'https://maps.google.com/maps?q=11/39%20B%2C%20Sitanagar%2C%20Rambagh%2C%20Agra%2C%20Uttar%20Pradesh%20282006&t=&z=16&ie=UTF8&iwloc=&output=embed',
 
@@ -277,7 +277,7 @@ include 'includes/sidebar.php';
             <div class="row g-3">
               <div class="col-md-4">
                 <label class="form-label text-danger fw-bold">⭐ Master Primary Phone Hotline *</label>
-                <input type="text" class="form-control fw-bold" id="ctMasterPhone" value="<?php echo htmlspecialchars($contact_channels['c1_phone1'] ?? '+91 93191 43401'); ?>" placeholder="Enter phone number" oninput="syncMasterPhone(this.value)" required style="border-color: var(--dt-red); background: #FFF5F5;">
+                <input type="text" class="form-control fw-bold" id="ctMasterPhone" value="<?php echo htmlspecialchars($contact_channels['c1_phone1'] ?? '1800 891 6864'); ?>" placeholder="Enter phone number" oninput="syncMasterPhone(this.value)" required style="border-color: var(--dt-red); background: #FFF5F5;">
               </div>
               <div class="col-md-4">
                 <label class="form-label fw-bold">Toll-Free Helpline *</label>
@@ -334,7 +334,7 @@ include 'includes/sidebar.php';
                 </div>
                 <div class="mb-2">
                   <label class="form-label">Direct Mobile Number *</label>
-                  <input type="text" class="form-control" id="ctC1Phone1" value="<?php echo htmlspecialchars($contact_channels['c1_phone1'] ?? '+91 93191 43401'); ?>" required>
+                  <input type="text" class="form-control" id="ctC1Phone1" value="<?php echo htmlspecialchars($contact_channels['c1_phone1'] ?? '1800 891 6864'); ?>" required>
                 </div>
                 <div class="mb-2">
                   <label class="form-label">Toll-Free / Secondary *</label>
@@ -351,7 +351,7 @@ include 'includes/sidebar.php';
                   </div>
                   <div class="col-6">
                     <label class="form-label">Btn Link</label>
-                    <input type="text" class="form-control" id="ctC1BtnUrl" value="<?php echo htmlspecialchars($contact_channels['c1_btn_url'] ?? 'tel:+919319143401'); ?>">
+                    <input type="text" class="form-control" id="ctC1BtnUrl" value="<?php echo htmlspecialchars($contact_channels['c1_btn_url'] ?? 'tel:18008916864'); ?>">
                   </div>
                 </div>
               </div>
@@ -406,7 +406,7 @@ include 'includes/sidebar.php';
                 </div>
                 <div class="mb-2">
                   <label class="form-label">Sales Hotline *</label>
-                  <input type="text" class="form-control" id="ctC3Phone" value="<?php echo htmlspecialchars($contact_channels['c3_phone'] ?? '+91 93191 43401'); ?>" required>
+                  <input type="text" class="form-control" id="ctC3Phone" value="<?php echo htmlspecialchars($contact_channels['c3_phone'] ?? '1800 891 6864'); ?>" required>
                 </div>
                 <div class="mb-2">
                   <label class="form-label">Subtitle / Focus Desk *</label>
@@ -535,7 +535,7 @@ include 'includes/sidebar.php';
                   </div>
                   <div class="col-md-6">
                     <label class="form-label">Phone Hotline *</label>
-                    <input type="text" class="form-control" id="ctU1Phone" value="<?php echo htmlspecialchars($contact_facilities['u1_phone'] ?? '+919319143401'); ?>" required>
+                    <input type="text" class="form-control" id="ctU1Phone" value="<?php echo htmlspecialchars($contact_facilities['u1_phone'] ?? '1800 891 6864'); ?>" required>
                   </div>
                   <div class="col-md-6">
                     <label class="form-label">Working Hours *</label>

@@ -204,7 +204,7 @@ $faqs = $faqs_data['items'] ?? (is_array($faqs_data) && isset($faqs_data[0]) ? $
     ],
     [
         'q' => 'How can I submit an order or dealership enquiry?',
-        'a' => 'Use the Send an Enquiry option or call our Agra office directly at +91 93191 43401 for retail availability, distributor pricing, and bulk dispatch guidance.',
+        'a' => 'Use the Send an Enquiry option or call our Toll-Free helpline at 1800 891 6864 for retail availability, distributor pricing, and bulk dispatch guidance.',
         'category' => 'Orders & Delivery'
     ]
 ]);

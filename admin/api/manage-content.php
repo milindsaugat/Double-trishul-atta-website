@@ -48,8 +48,8 @@ try {
         if ($key === 'contact_sec_channels' && is_array($data['value'])) {
             $val = $data['value'];
             $newPhone = !empty($val['c1_phone1']) ? trim($val['c1_phone1']) : '';
-            if (empty($newPhone) || $newPhone === '+919319143401' || $newPhone === '+91 93191 43401') {
-                if (!empty($val['c3_phone']) && $val['c3_phone'] !== '+91 93191 43401' && $val['c3_phone'] !== '+919319143401') {
+            if (empty($newPhone)) {
+                if (!empty($val['c3_phone'])) {
                     $newPhone = trim($val['c3_phone']);
                 }
             }
